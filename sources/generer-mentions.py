@@ -1,5 +1,6 @@
 # Produit legal.html (mentions légales, anglais et français). À lancer après generer-page.py, avant pub.py.
-import re,json
+import re,json,os
+SORTIE=(os.environ.get("SPLASH_SORTIE") or (open("/mnt/project-files/site/sortie.txt").read() if os.path.exists("/mnt/project-files/site/sortie.txt") else None))
 S="/mnt/project-files/site/"
 h=open(S+"index.html").read()
 langs=re.search(r'<div class="langs" id="langs">.*?</ul></div>',h,re.S)[0]
@@ -25,12 +26,15 @@ T={
 "d0":("Your data","Vos données"),
 "d1":("This site sets no cookies and does not measure your visit. Your language and your choice to pause the animations are saved in your browser only.","Ce site ne dépose aucun cookie et ne mesure pas votre visite. La langue et l’arrêt des animations sont enregistrés dans votre navigateur uniquement."),
 "d2":("To display the page, Vercel receives your IP address and technical details about your browser, in the United States. [Read the Vercel privacy notice](https://vercel.com/legal/privacy-notice)","Pour afficher la page, Vercel reçoit votre adresse IP et des informations techniques sur votre navigateur, aux États-Unis. [Lire la politique de confidentialité de Vercel (en anglais)](https://vercel.com/legal/privacy-notice)"),
+"e0":("The Splash app","L’application Splash"),
+"e1":("Your glasses, breaks, badges and settings are saved on your Mac only. You can erase them in the app settings.","Vos verres, vos pauses, vos badges et vos réglages sont enregistrés sur votre Mac uniquement. Vous pouvez les effacer dans les réglages de l’application."),
+"e2":("If you agree, Splash reads the latest version number on this site once a week. Vercel then receives your IP address, as it does for a web page. You can turn this off in the settings.","Avec votre accord, Splash lit une fois par semaine le numéro de la dernière version sur ce site. Vercel reçoit alors votre adresse IP, comme pour une page web. Vous pouvez arrêter cette vérification dans les réglages."),
 "retour":("Back to Splash","Retour à l’accueil"),"foot":("© 2026 Splash","© 2026 Splash")}
 def nb(t): return re.sub(r" ([!?:;»])","\u00a0\\1",t).replace("n° ","n°\u00a0").replace("© ","©\u00a0")
 def html(t): return re.sub(r"\[([^]]+)\]\(([^)]+)\)",r'<a href="\2">\1</a>',nb(t))
-T={k:(html(a),html(b)) for k,(a,b) in T.items()}
+T={k:(html(a),html(b)) for k,(a,b) in T.items() if SORTIE or k[0]!="e" or len(k)>2}
 def t(k): return f' data-t="{k}">{T[k][0]}'
-corps="".join(f'<section><h2{t(l+"0")}</h2>'+"".join(f'<p{t(l+str(i))}</p>' for i in range(1,n+1))+"</section>\n" for l,n in(("a",2),("b",1),("c",3),("d",2)))
+corps="".join(f'<section><h2{t(l+"0")}</h2>'+"".join(f'<p{t(l+str(i))}</p>' for i in range(1,n+1))+"</section>\n" for l,n in(("a",2),("b",1),("c",3),("d",2))+((("e",2),) if SORTIE else ()))
 page=f'''<!DOCTYPE html>
 <html lang="en">
 <head>

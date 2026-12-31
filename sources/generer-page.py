@@ -227,15 +227,17 @@ def lab(k): return f' data-t-label="{k}" aria-label="{T[k][0]}"'
 def alt(k): return f' data-t-alt="{k}" alt="{T[k][0]}"'
 # Version de sortie : SPLASH_SORTIE="1.0.0 | 14" (version | poids du fichier en Mo). Sans cette variable, la page reste « en préparation ».
 import os
-SORTIE=os.environ.get("SPLASH_SORTIE")
+SORTIE=(os.environ.get("SPLASH_SORTIE") or (open("/mnt/project-files/site/sortie.txt").read() if os.path.exists("/mnt/project-files/site/sortie.txt") else None))
 if SORTIE:
     ver,mo=[x.strip() for x in SORTIE.split("|")];FICHIER=f"/telecharger/Splash-{ver}.dmg"
     T.update({
     "c0":("Download for Mac","Télécharger pour Mac"),
-    "note":(f"Version {ver}, macOS 14 or later, DMG file, {mo}\u00a0MB",f"Version {ver}, macOS 14 et versions suivantes, fichier DMG, {mo}\u00a0Mo"),
+    "note":(f"Free. Version {ver}, macOS 14 or later, DMG file, {mo}\u00a0MB",f"Gratuit. Version {ver}, macOS 14 et versions suivantes, fichier DMG, {mo.replace(".",",")}\u00a0Mo"),
     "wx":("The Splash window, with example figures","La fenêtre de Splash, avec des chiffres d’exemple"),
     "q0":("How do I install Splash?","Comment installer Splash ?"),
     "q0r":("Open the downloaded file, then drag Splash into the Applications folder. Splash needs macOS 14 or later.","Ouvrez le fichier téléchargé, puis faites glisser Splash dans le dossier Applications. Il faut macOS 14 ou une version suivante."),
+    "q3r":("It stays on your Mac. There is no account to create. If you agree, Splash reads the latest version number on this site once a week.","Elles restent sur votre Mac. Il n’y a pas de compte à créer. Avec votre accord, Splash lit une fois par semaine le numéro de la dernière version sur ce site."),
+    "q6":("Will I keep my history after an update?","Vais-je garder mon historique après une mise à jour ?"),"q6r":("Yes. Your glasses, breaks, badges and settings stay on your Mac when you replace Splash with a newer version.","Oui. Vos verres, vos pauses, vos badges et vos réglages restent sur votre Mac quand vous remplacez Splash par une version plus récente."),
     })
 P=["soif","alerte","boire","saut"];V=[0,5,6,4,None,None,None]  # dimanche en premier ; en français le CSS le place à la fin, à venir
 H=f'''<!DOCTYPE html>
@@ -292,7 +294,7 @@ H=f'''<!DOCTYPE html>
 <div class="card obj"><div class="ann"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#DCEBF7" stroke-width="10"/><circle cx="50" cy="50" r="43" fill="none" stroke="#1B6FB3" stroke-width="10" stroke-linecap="round" stroke-dasharray="180 271" transform="rotate(-90 50 50)"/></svg><img src="img/o_gourde.webp" alt="" loading="lazy"></div><div><b class="nb">4/6</b><p{t("w2")}</p></div></div>
 <div class="card"><h4{t("wm")}</h4><div class="sem" role="img"{lab("wb")}>{"".join(f'<div><i class="{"pl" if v else "vi" if v==0 else "av"}">{"" if v is None else f'<img src="img/o_{"plein" if v else "vide"}.webp" alt="">'}</i><span{t(f"j{i}")}</span><b>{v or "&nbsp;"}</b></div>' for i,v in enumerate(V))}</div></div>
 <div class="card large"><h4{t("wg")}</h4><ul class="ver">{"".join(f'<li><i class="pl"><img src="img/o_plein.webp" alt=""></i><span{t(f"g{i}")}</span></li>' for i in range(4))}<li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li><li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li></ul></div><div class="large gestes" aria-hidden="true"><span{t("b_a")}</span><span{t("b_u")}</span></div><div class="card large pau"><img src="img/o_tasse.webp" alt="" loading="lazy"><div><h4{t("b_p")}</h4><p{t("b_d")}</p></div></div></div></div><figcaption{t("wx")}</figcaption></figure></div></section>
-<section class="faq" id="questions"><div class="in"><h2{t("qh")}</h2><div>{"".join(f'<details{" open" if i==0 else ""}><summary{t(f"q{i}")}</summary><p{t(f"q{i}r")}</p></details>' for i in range(6))}</div></div></section>
+<section class="faq" id="questions"><div class="in"><h2{t("qh")}</h2><div>{"".join(f'<details{" open" if i==0 else ""}><summary{t(f"q{i}")}</summary><p{t(f"q{i}r")}</p></details>' for i in ([0,1,2,3,6,4,5] if SORTIE else range(6)))}</div></div></section>
 <section class="fond">{bulles(14,["-.1",".08"],False,42)}
 <div class="in"><h2{t("fh")}</h2><p{t("fp")}</p><a class="btn sec" href="#haut"{t("fb")}</a></div>
 <div class="sol s1" data-p="-.12" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#174A80" d="M0 170Q200 40 420 130T860 110T1440 60V300H0Z"/></svg></div>
