@@ -13,10 +13,10 @@ footer{position:relative;margin-top:44px}footer::before{content:"";position:abso
 # clé : (anglais, français). [texte](adresse) devient un lien.
 T={
 "titre":("Legal notice, Splash for Mac","Mentions légales, Splash pour Mac"),"skip":("Skip to content","Aller au contenu"),"accueil":("Splash, home","Splash, accueil"),"lang":("Language:","Langue :"),"pied":("Footer","Pied de page"),
-"h1":("Legal notice","Mentions légales"),"maj":("Updated December 31, 2026","Mise à jour : 31 décembre 2026"),
+"h1":("Legal notice","Mentions légales"),"maj":("Updated January 1, 2027","Mise à jour : 1er janvier 2027"),
 "a0":("Publisher","Éditeur"),
-"a1":("This site is published by a private individual, on a personal basis.","Une personne publie ce site à titre personnel."),
-"a2":("French law (article 1-1, II of law no. 2004-575 of June 21, 2004) lets this person stay anonymous. The host has their contact details.","L’article 1-1, II de la loi n° 2004-575 du 21 juin 2004 lui permet de rester anonyme. L’hébergeur connaît ses coordonnées."),
+"a1":("Theleaf (Happy Fruit Studio) publishes this site on a personal, non-professional basis.","Theleaf (Happy Fruit Studio) publie ce site à titre personnel et non professionnel."),
+"a2":("French law (article 1-1, II of law no. 2004-575 of June 21, 2004) lets the publisher keep their civil name private. The host has their contact details.","L’article 1-1, II de la loi n° 2004-575 du 21 juin 2004 permet de ne pas indiquer de nom civil. L’hébergeur connaît les coordonnées de l’éditeur."),
 "b0":("Host","Hébergeur"),
 "b1":("Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Website: [vercel.com](https://vercel.com)","Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Site : [vercel.com](https://vercel.com)"),
 "c0":("Copyright","Droits d’auteur"),
