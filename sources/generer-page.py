@@ -91,7 +91,7 @@ section{position:relative;overflow-x:clip}
 .calmos{background:#175E99;color:#fff;padding:70px 0 90px}
 .calmos .in{display:grid;gap:44px}
 .regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 48px;margin:0;padding:0;list-style:none}
-.regles li{display:grid;gap:6px;align-content:start}
+.regles li{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:start}.regles li img{width:84px;height:84px}.regles li div{display:grid;gap:6px}
 .suivi{background:linear-gradient(#175E99,#12477A);color:#fff;padding:60px 0 100px}
 .suivi .in{display:grid;gap:40px;align-items:center}
 .suivi .txt{display:grid;gap:14px;max-width:56ch}
@@ -152,6 +152,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .fx.on{animation:pouf .5s ease-out}.saute{animation:saute .7s ease-in-out}
 .calm *{animation:none!important;transition:none!important}.calm .cl img{animation:derive var(--d) linear var(--r) infinite paused!important}.calm{scroll-behavior:auto}
 @media(max-width:820px){header nav{display:none}}
+@media(max-width:400px){.regles li{grid-template-columns:64px 1fr;gap:14px}.regles li img{width:64px;height:64px}}
 @media(max-width:700px){.demo .b,.calmos .b,.suivi .b{display:none}.doc{width:74%;height:200px;top:60px}.step{grid-template-columns:1fr}.step img{width:200px}.pet{width:200px;height:200px}.say{bottom:222px}.mac{height:570px}.mac:has(.jaillit) .say{bottom:262px}.pet:has(.jaillit) .ic{right:-22px;top:-6px}.say::after{right:84px}}
 @media(max-width:1060px){#calme{width:44px;padding:0}#calme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:480px){header .in{gap:10px}}
@@ -189,7 +190,7 @@ T={
 "rh":("Splash also knows when to keep quiet","Elle sait aussi se faire oublier"),
 "r0h":("On a call, it waits","En visio, elle attend"),"r0p":("The reminder holds until your call is over.","Le rappel patiente jusqu’à la fin de votre appel."),
 "r1h":("In full screen, it steps aside","En plein écran, elle se retire"),"r1p":("Your presentations and films stay undisturbed.","Vos présentations et vos films restent tranquilles."),
-"r2h":("One follow-up, no more","Une seule relance"),"r2p":("Without an answer, Splash comes back once, then rests.","Sans réponse, Splash revient une fois, puis se repose."),
+"r2h":("One follow-\u2060up, no more","Une seule relance"),"r2p":("Without an answer, Splash comes back once, then rests.","Sans réponse, Splash revient une fois, puis se repose."),
 "r3h":("Away from your Mac? It can wait","Quand vous êtes loin du Mac, elle patiente"),"r3p":("Reminders do not pile up while you are gone.","Les rappels ne s’accumulent pas pendant votre absence."),
 "r4h":("Everything works from the keyboard","Tout se fait aussi au clavier"),"r4p":("Every action is in the menu bar, with descriptions for VoiceOver.","Chaque action est dans la barre des menus, avec des textes pour VoiceOver."),
 "r5h":("Animations can stop","Les animations s’arrêtent"),"r5p":("One setting reduces them or turns them off, like the button at the top of this page.","Un réglage les réduit ou les coupe, comme le bouton en haut de cette page."),
@@ -283,7 +284,7 @@ H=f'''<!DOCTYPE html>
 <div class="pet"><img class="fx" id="fx" src="img/splash_xs.webp" alt="" hidden><img id="pose" src="img/alerte.webp" alt=""><img class="fx fxa" id="fxa" src="img/eclaboussure_5_avant.webp" alt="" hidden><img class="ic" id="ic" src="img/exclamation.webp" alt="" style="width:24px"></div></div>
 <p><small{t("ex")}</small></p></div></section>
 <section class="calmos" id="discretion">{bulles(9,["-.2",".18"])}
-<div class="in"><h2{t("rh")}</h2><ul class="regles">{"".join(f'<li><h3{t(f"r{i}h")}</h3><p{t(f"r{i}p")}</p></li>' for i in range(6))}</ul></div></section>
+<div class="in"><h2{t("rh")}</h2><ul class="regles">{"".join(f'<li><img src="img/o_regle{i}.webp" alt="" loading="lazy" width="112" height="112"><div><h3{t(f"r{i}h")}</h3><p{t(f"r{i}p")}</p></div></li>' for i in range(6))}</ul></div></section>
 <section class="suivi" id="suivi">{bulles(9,["-.22",".14"])}
 <div class="in"><div class="txt"><h2{t("uh")}</h2><p{t("u1")}</p><p{t("u2")}</p><p{t("u3")}</p><p{t("u4")}</p></div>
 <figure class="fig"><div class="win"><div class="cote" aria-hidden="true"><div class="feux"><i></i><i></i><i></i></div>{"".join(f'<div class="nav"><img src="img/{o}.webp" alt=""><span{t(k)}</span></div>' for o,k in (("o_soleil","wh"),("o_couronne","n_b"),("o_reveil","n_r"),("o_question","n_a")))}<div class="eau"><img src="img/neutre.webp" alt="" loading="lazy"><div class="onde"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path fill="#1B6FB3" d="M0 9q25-12 50 0t50 0 50 0 50 0v11H0z"/></svg><b></b></div></div></div>
