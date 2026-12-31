@@ -130,7 +130,7 @@ details p{padding:0 0 22px;max-width:66ch}
 footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='185' height='115'%3E%3Ccircle cx='14' cy='22' r='1.6' fill='%23C9AE76'/%3E%3Ccircle cx='63' cy='9' r='1.1' fill='%23FFF3D2'/%3E%3Ccircle cx='97' cy='41' r='1.4' fill='%23C9AE76'/%3E%3Ccircle cx='142' cy='18' r='1.2' fill='%23C9AE76'/%3E%3Ccircle cx='171' cy='57' r='1.7' fill='%23FFF3D2'/%3E%3Ccircle cx='38' cy='63' r='1.2' fill='%23C9AE76'/%3E%3Ccircle cx='118' cy='78' r='1.5' fill='%23FFF3D2'/%3E%3Ccircle cx='76' cy='95' r='1.3' fill='%23C9AE76'/%3E%3Ccircle cx='20' cy='104' r='1.3' fill='%23FFF3D2'/%3E%3Ccircle cx='155' cy='101' r='1.5' fill='%23C9AE76'/%3E%3C/svg%3E"),linear-gradient(#EBD7A6,#DCC38C);color:#0E2F5A;font-weight:700;padding:28px 0;position:relative;z-index:6;margin-top:-1px}footer a:hover{text-decoration-thickness:3px}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto}footer a{padding:10px 0}
 @keyframes souffle{0%,100%{transform:scale(.8);opacity:.78}45%{transform:scale(1.12);opacity:1}}
 @keyframes flot{50%{transform:translate(-50%,-14px) rotate(2deg)}}
-@keyframes houle{to{transform:translateX(-25%)}}
+@keyframes houle{from{transform:translateX(0)}to{transform:translateX(-25%)}}
 .pet [hidden]{display:none}.pet .fx{max-width:none}.jaillit{translate:0 var(--h,-15%)}.jaillit.saute{animation:jaillit .9s cubic-bezier(.2,.8,.3,1)}@keyframes jaillit{from{translate:0 14%}55%{translate:0 calc(var(--h,-15%) - 5%)}}
 .mac:has(.jaillit) .say{bottom:304px}.pet:has(.jaillit) .ic{right:-36px;top:-14px}
 @keyframes pouf{from{transform:translateX(-50%) scale(.3);opacity:0}}
@@ -147,7 +147,8 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .acts{gap:16px}.hero .acts,.fond .btn{margin-top:10px}.say{gap:26px}.say div{gap:14px}
 @keyframes saute{40%{transform:translateY(-46px)}}
 .dodo>div{animation:flot 7.4s ease-in-out infinite}
-.w1 svg{animation:houle 26s linear infinite}.w2 svg{animation:houle 18s linear infinite}.w3 svg{animation:houle 12s linear infinite}
+/* chaque vague a sa longueur, sa vitesse et son point de départ ; à l'arrêt, elles restent décalées */
+.w1 svg{width:270%;transform:translateX(-4%);animation:houle 52s linear -8.3s infinite}.w2 svg{width:220%;transform:translateX(-15%);animation:houle 29s linear -17.4s infinite}.w3 svg{width:185%;transform:translateX(-21%);animation:houle 15s linear -12.6s infinite}
 .fx.on{animation:pouf .5s ease-out}.saute{animation:saute .7s ease-in-out}
 .calm *{animation:none!important;transition:none!important}.calm .cl img{animation:derive var(--d) linear var(--r) infinite paused!important}.calm{scroll-behavior:auto}
 @media(max-width:820px){header nav{display:none}}
@@ -223,13 +224,25 @@ T={k:(nbsp(a),nbsp(b)) for k,(a,b) in T.items()}
 def t(k): return f' data-t="{k}">{T[k][0]}'
 def lab(k): return f' data-t-label="{k}" aria-label="{T[k][0]}"'
 def alt(k): return f' data-t-alt="{k}" alt="{T[k][0]}"'
+# Version de sortie : SPLASH_SORTIE="1.0.0 | 14" (version | poids du fichier en Mo). Sans cette variable, la page reste « en préparation ».
+import os
+SORTIE=os.environ.get("SPLASH_SORTIE")
+if SORTIE:
+    ver,mo=[x.strip() for x in SORTIE.split("|")];FICHIER=f"/telecharger/Splash-{ver}.dmg"
+    T.update({
+    "c0":("Download for Mac","Télécharger pour Mac"),
+    "note":(f"Version {ver}, macOS 14 or later, DMG file, {mo}\u00a0MB",f"Version {ver}, macOS 14 et versions suivantes, fichier DMG, {mo}\u00a0Mo"),
+    "wx":("The Splash window, with example figures","La fenêtre de Splash, avec des chiffres d’exemple"),
+    "q0":("How do I install Splash?","Comment installer Splash ?"),
+    "q0r":("Open the downloaded file, then drag Splash into the Applications folder. Splash needs macOS 14 or later.","Ouvrez le fichier téléchargé, puis faites glisser Splash dans le dossier Applications. Il faut macOS 14 ou une version suivante."),
+    })
 P=["soif","alerte","boire","saut"];V=[0,5,6,4,None,None,None]  # dimanche en premier ; en français le CSS le place à la fin, à venir
 H=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <title>{T["titre"][0]}</title>
-<meta name="claude:search" content="Landing page for Splash, a Mac app in the works: a little unicorn whale that reminds you to drink water. You scroll from the surface to the bottom of the sea with a parallax effect, and try a reminder in a demo. In English and French, with a language button. Site vitrine, page de présentation.">
+<meta name="claude:search" content="Landing page for Splash, a Mac app: a little unicorn whale that reminds you to drink water. You scroll from the surface to the bottom of the sea with a parallax effect, and try a reminder in a demo. In English and French, with a language button. Site vitrine, page de présentation.">
 <meta name="description" content="{T["desc"][0]}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -252,7 +265,7 @@ H=f'''<!DOCTYPE html>
 <div class="cl" data-p=".62" style="top:2%;width:min(130px,22vw);opacity:.42;--d:680s;--r:-231s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
 <div class="cl" data-p=".45" style="top:49%;width:min(165px,26vw);opacity:.48;--d:540s;--r:-97s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
 <div class="in"><h1{t("h1")}</h1><p{t("lede")}</p>
-<div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
+<div class="acts">{f'<a class="btn pri" href="{FICHIER}" download{t("c0")}</a><a class="btn sec" href="#essai"{t("c1")}</a>' if SORTIE else f'<a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a>'}</div><p class="note"{t("note")}</p></div>
 {wave("#A5DDF8",46,240,"w1",".34")}
 {wave("#7FCDF4",40,180,"w2",".2")}
 <div class="star" id="nage" data-p=".3"><div><div class="embruns" id="embruns" aria-hidden="true"></div><div class="nageur" id="corps"><img src="img/face.webp" width="760" height="760"{alt("alt1")}><img class="bond" src="img/saut.webp" width="760" height="760" alt=""></div></div></div>
