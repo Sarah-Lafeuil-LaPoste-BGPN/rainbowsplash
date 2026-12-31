@@ -24,6 +24,8 @@ if os.path.exists(O+"img"): shutil.rmtree(O+"img")
 used=set(re.findall(r"img/([\w]+\.webp)",h));os.makedirs(O+"img")
 dyn=[x for x in os.listdir(S+"img")]
 for x in dyn: shutil.copyfile(S+"img/"+x,O+"img/"+x)
+# sons de la démonstration
+shutil.copytree(S+"son",O+"son",dirs_exist_ok=True)
 for x in("logo.webp","favicon.png"): shutil.copyfile(S+x,O+x)
 if os.path.exists("/tmp/w/iS.png"):
   from PIL import Image

@@ -33,6 +33,7 @@ header .in{display:flex;align-items:center;gap:6px 22px;min-height:64px}
 header nav{display:flex;gap:4px}header nav a{padding:11px 12px;font-weight:700;text-decoration:none;border-radius:12px}header nav a:hover{background:#EAF6FE}
 #calme{padding:0 14px;min-height:36px;height:36px;font-size:15px;border:1px solid #6E8FAE;gap:8px;position:relative}#calme::before,.pill::before{content:"";position:absolute;inset:-6px 0}
 #calme svg{flex:none}.calm .ipause,html:not(.calm) .iplay{display:none}
+#son{justify-self:start;gap:10px;margin-top:4px}#son svg{flex:none}.sonne #son .muet,html:not(.sonne) #son .ondes{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .langs{position:relative;flex:none}
 .pill{position:relative;display:flex;gap:6px;height:36px;min-height:36px;padding:0 12px;border:1px solid #6E8FAE;background:#fff;color:#0E2F5A;font-size:15px;white-space:nowrap}.pill:hover,#calme:hover{background:#EAF6FE}
@@ -174,7 +175,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 T={
 "skip":("Skip to content","Aller au contenu"),"haut":("Splash, back to top","Splash, haut de page"),"nav":("Main navigation","Navigation principale"),"pied":("Footer","Pied de page"),
 "n1":("The reminder","Le rappel"),"n2":("Try it","Essayer"),"n3":("Quiet mode","Discrétion"),"n4":("Your week","Suivi"),"n5":("Questions","Questions"),
-"lang":("Language","Langue"),"pause":("Pause animations","Arrêter les animations"),"play":("Play animations","Relancer les animations"),
+"lang":("Language","Langue"),"pause":("Pause animations","Arrêter les animations"),"play":("Play animations","Relancer les animations"),"son1":("Turn sound on","Activer le son"),"son0":("Turn sound off","Couper le son"),
 "h1":("Splash reminds you to drink water","Splash vous rappelle de boire de l’eau"),
 "lede":("A little unicorn whale settles on your Mac’s desktop. It waves when it is time for a glass, then goes back to floating in its corner.","Une petite baleine-licorne s’installe sur le bureau de votre Mac. Elle vous fait signe quand c’est l’heure d’un verre, puis retourne flotter dans son coin."),
 "c1":("Try a reminder","Essayer un rappel"),"c2":("Meet Splash","Découvrir Splash"),
@@ -279,7 +280,7 @@ H=f'''<!DOCTYPE html>
 <div class="duo"><div class="stage" aria-hidden="true"><img class="ef" data-s="3" src="img/eclaboussure_5_arriere.webp" alt="">{"".join(f'<img data-s="{i}" src="img/{p}.webp" alt="">' for i,p in enumerate(P))}<img class="ef" data-s="3" src="img/eclaboussure_5_avant.webp" alt=""><img class="pt" data-s="1" src="img/exclamation.webp" alt=""><img class="co" data-s="3" src="img/coeur_l.webp" alt=""></div>
 <div class="steps">{"".join(f'<div class="step" data-i="{i}"><img src="img/{p}.webp" alt="" loading="lazy" width="760" height="760"><div class="bub"><h3{t(f"s{i}h")}</h3><p{t(f"s{i}p")}</p></div></div>' for i,p in enumerate(P))}</div></div></div></section>
 <section class="demo" id="essai">{bulles(8,["-.15",".12"])}
-<div class="in"><div class="txt"><h2{t("dh")}</h2><p{t("dp")}</p></div>
+<div class="in"><div class="txt"><h2{t("dh")}</h2><p{t("dp")}</p><button id="son" class="btn sec" type="button"><svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M2 6.500h3L9.500 3v12L5 11.500H2z"/><path class="ondes" d="M13 6.200a4 4 0 0 1 0 5.600M15.600 3.600a7.600 7.600 0 0 1 0 10.800"/><path class="muet" d="M13.500 6.500l5 5M18.500 6.500l-5 5"/></svg><span id="son-mot">{T["son1"][0]}</span></button></div>
 <div class="mac"><div class="bar"><span><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C5 5 1 9 1 13a7 7 0 0 0 14 0C15 9 11 5 8 0z" fill="#1B6FB3"/></svg><span id="compte">2/6</span></span><span aria-hidden="true" id="heure">11:40</span></div>
 <div class="doc" aria-hidden="true"><i style="width:60%"></i><i></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:48%"></i><i style="width:88%"></i><i style="width:70%"></i></div>
 <div class="say"><p id="mot" role="status">{T["m2"][0]}</p><div id="rep"></div></div>
@@ -344,18 +345,26 @@ new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v!==enVue||!tour){en
 const scene=[...document.querySelectorAll('.stage img')],montre=i=>scene.forEach(e=>e.classList.toggle('on',e.dataset.s===i));montre('0');
 const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&montre(x.target.dataset.i)),{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.step').forEach(e=>vue.observe(e));
+// Sons de la démonstration : coupés au départ, chargés seulement après « Activer le son », joués seulement après un clic. Tous durent moins de 3 s.
+let sonne=false,audio=null,suite=0,voix=[];const pistes={};try{sonne=localStorage.getItem('splash-son')==='1'}catch(e){}
+const silence=()=>{suite++;for(const v of voix){v.g.gain.setTargetAtTime(0,audio.currentTime,.03);v.s.stop(audio.currentTime+.2)}voix=[]};
+const piste=k=>pistes[k]??=fetch(`son/${k}.mp3`).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>audio.decodeAudioData(b)).catch(()=>{delete pistes[k]});
+const joue=(...l)=>{if(!sonne)return;audio??=new (window.AudioContext||window.webkitAudioContext)();silence();const moi=suite;audio.resume();
+Promise.all(l.map(([k])=>piste(k))).then(b=>{if(moi!==suite)return;const t=audio.currentTime+.02;b.forEach((x,i)=>{if(!x)return;const s=audio.createBufferSource(),g=audio.createGain();s.buffer=x;s.connect(g).connect(audio.destination);s.start(t+l[i][1]);voix.push({s,g})})})};
+const regleSon=()=>{R.classList.toggle('sonne',sonne);$('son-mot').textContent=mots(sonne?'son0':'son1')};
+$('son').addEventListener('click',()=>{sonne=!sonne;try{localStorage.setItem('splash-son',sonne?'1':'0')}catch(e){}regleSon();if(sonne)joue(['rappel',0]);else if(audio)silence()});
 let n=2,attente=0;const jet=[2,2,2,3,4,5],larg=['112%','112%','122%','134%','146%','160%'],bas=['-22px','-22px','-24px','-42px','-48px','-26px'],haut=['-6%','-6%','-7%','-10%','-12%','-15%'],heures=[[9,30],[10,10],[11,40],[13,10],[14,40],[16,10],[17,40]];let etat=()=>{};
 const pose=(p,ic)=>{$('fxa').hidden=true;$('pose').classList.remove('jaillit');$('pose').src=`img/${p}.webp`;$('ic').hidden=!ic;if(ic){$('ic').src=`img/${ic}.webp`;$('ic').style.width=ic==='exclamation'?'24px':'64px'}};
 const dit=t=>{$('mot').textContent=t};
 const boutons=(l,foc)=>{const z=$('rep');z.replaceChildren(...l.map(([t,c,f])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);return b}));if(foc)z.firstChild.focus({preventScroll:true})};
 const maj=()=>{$('compte').textContent=n+'/6';$('heure').textContent=new Date(2026,0,1,...heures[n]).toLocaleTimeString(langue==='fr'?'fr-FR':'en-US',{hour:'numeric',minute:'2-digit'})};
-const rappel=foc=>{etat=()=>rappel(false);$('fx').hidden=true;maj();pose('alerte','exclamation');dit(mots('m'+(n%3)));boutons([[mots('b1'),'pri',ajoute],[mots('b2'),'sec',tard]],foc)};
-const tard=(e,foc=true)=>{etat=()=>tard(null,false);pose('neutre','reveil');dit(mots('mt'));boutons([[mots('b3'),'sec',()=>rappel(true)]],foc)};
+const rappel=foc=>{etat=()=>rappel(false);$('fx').hidden=true;maj();pose('alerte','exclamation');dit(mots('m'+(n%3)));if(foc)joue(['rappel',0]);boutons([[mots('b1'),'pri',ajoute],[mots('b2'),'sec',tard]],foc)};
+const tard=(e,foc=true)=>{etat=()=>tard(null,false);pose('neutre','reveil');dit(mots('mt'));if(foc)joue(['clic',0]);boutons([[mots('b3'),'sec',()=>rappel(true)]],foc)};
 const annule=()=>{clearTimeout(attente);n--;rappel(true)};
 const fete=()=>{const f=$('fx'),a=$('fxa'),k=n-1;pose('saut',n===6?'etoile_l':'coeur_l');
 for(const [x,q] of [[f,'arriere'],[a,'avant']]){x.src=`img/eclaboussure_${jet[k]}_${q}.webp`;x.style.width=larg[k];x.style.bottom=bas[k];x.hidden=false;x.classList.remove('on');void x.offsetWidth;x.classList.add('on')}
 const z=$('pose');z.style.setProperty('--h',haut[k]);z.classList.remove('saute');z.classList.add('jaillit');void z.offsetWidth;z.classList.add('saute')};
-const ajoute=()=>{n++;maj();$('fx').hidden=true;pose('boire');reponse(true);clearTimeout(attente);attente=setTimeout(fete,calm?0:900)};
+const ajoute=()=>{n++;maj();$('fx').hidden=true;pose('boire');reponse(true);joue(['boire',0],[n===6?'objectif':'fete-'+['xs','s','m','m','l'][n-1],1.25]);clearTimeout(attente);attente=setTimeout(fete,calm?0:sonne?1250:900)};
 const reponse=foc=>{etat=()=>{maj();reponse(false)};const fin=n===6;
 dit(fin?mots('mf'):mots('mm').replace('{n}',n).replace('{v}',n+(n>1?'\\u00a0verres':'\\u00a0verre')));
 boutons([fin?[mots('b4'),'pri',()=>{clearTimeout(attente);n=0;rappel(true)}]:[mots('b5'),'pri',()=>{clearTimeout(attente);rappel(true)}],[mots('b6'),'sec',annule]],foc)};
@@ -402,7 +411,7 @@ if(b.matches('.btn,#rep button')){const r=b.getBoundingClientRect();if(e.detail)
 const all=q=>[...document.querySelectorAll(q)],garde=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 const parle=l=>{langue=l;R.lang=l;document.title=mots('titre');document.querySelector('meta[name=description]').content=mots('desc');
 all('[data-t]').forEach(e=>e.textContent=mots(e.dataset.t));all('[data-t-label]').forEach(e=>e.setAttribute('aria-label',mots(e.dataset.tLabel)));all('[data-t-alt]').forEach(e=>e.alt=mots(e.dataset.tAlt));
-all('#lang-list button').forEach(b=>{if(b.lang===l){b.setAttribute('aria-current','true');$('lang-code').textContent=b.dataset.code;$('lang-name').textContent=b.textContent;$('lang-name').lang=l}else b.removeAttribute('aria-current')});regle();etat()};
+all('#lang-list button').forEach(b=>{if(b.lang===l){b.setAttribute('aria-current','true');$('lang-code').textContent=b.dataset.code;$('lang-name').textContent=b.textContent;$('lang-name').lang=l}else b.removeAttribute('aria-current')});regle();regleSon();etat()};
 const menu=$('langs'),bl=$('lang-button'),liste=$('lang-list'),choix=all('#lang-list button'),ouvre=o=>{bl.setAttribute('aria-expanded',o);liste.hidden=!o};
 bl.addEventListener('click',()=>ouvre(liste.hidden));
 choix.forEach(b=>b.addEventListener('click',()=>{garde('splash-langue',b.lang);parle(b.lang);ouvre(false);bl.focus()}));
