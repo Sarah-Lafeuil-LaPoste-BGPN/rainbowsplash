@@ -58,7 +58,8 @@ section{position:relative;overflow-x:clip}
 .star img{width:100%}
 /* au repos, l'eau arrive sous le sourire de Splash */
 .nageur{position:relative;transform:translateY(18%)}.nageur .bond{position:absolute;inset:0;opacity:0}.star.saute-la .nageur img{opacity:0}.star.saute-la .nageur .bond{opacity:1}
-.star .jet{position:absolute;left:-14%;width:128%;max-width:none;bottom:-17%;opacity:0;transform-origin:50% 82%}
+/* gouttes plates, aux couleurs des trois vagues */
+.embruns{position:absolute;left:50%;bottom:0}.embruns svg{position:absolute;left:0;top:0;opacity:0;overflow:visible}
 .wave{position:absolute;left:0;width:100%;bottom:0;overflow:hidden;pointer-events:none}
 .wave svg{display:block;width:200%;height:100%}
 .w1{height:240px;z-index:2;bottom:calc(var(--mer) - 30px)}.w2{height:180px;z-index:3;bottom:calc(var(--mer) - 20px)}.w3{height:130px;z-index:5;bottom:calc(var(--mer) - 46px);overflow:visible}.w3::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:200px;background:#5DBFF0}
@@ -254,7 +255,7 @@ H=f'''<!DOCTYPE html>
 <div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
 {wave("#A5DDF8",46,240,"w1",".34")}
 {wave("#7FCDF4",40,180,"w2",".2")}
-<div class="star" id="nage" data-p=".3"><div><img class="jet" id="jetr" src="img/eclaboussure_5_arriere.webp" alt=""><div class="nageur" id="corps"><img src="img/face.webp" width="760" height="760"{alt("alt1")}><img class="bond" src="img/saut.webp" width="760" height="760" alt=""></div><img class="jet" id="jeta" src="img/eclaboussure_5_avant.webp" alt=""></div></div>
+<div class="star" id="nage" data-p=".3"><div><div class="embruns" id="embruns" aria-hidden="true"></div><div class="nageur" id="corps"><img src="img/face.webp" width="760" height="760"{alt("alt1")}><img class="bond" src="img/saut.webp" width="760" height="760" alt=""></div></div></div>
 {wave("#5DBFF0",34,130,"w3","0")}
 </section>
 <section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False,17)}
@@ -303,22 +304,26 @@ const regle=()=>{R.classList.toggle('calm',calm);$('calme-mot').textContent=mots
 $('calme').addEventListener('click',()=>{calm=!calm;try{localStorage.setItem('splash-calme',calm?'1':'0')}catch(e){}regle()});
 addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);
 /* Splash nage dans les vagues : il plonge, ressort la tête ailleurs, bondit, replonge */
-const nage=$('nage'),notule=document.querySelector('.hero .note'),corps=$('corps'),jets=[$('jetr'),$('jeta')];let tour=0,enVue=true;
-const nageur=()=>{const moi=++tour;[corps,...jets].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));nage.classList.remove('saute-la');nage.style.setProperty('--x','50%');nage.style.setProperty('--k','1');
+const nage=$('nage'),notule=document.querySelector('.hero .note'),corps=$('corps'),embruns=$('embruns');let tour=0,enVue=true;
+const nageur=()=>{const moi=++tour;corps.getAnimations().forEach(a=>a.cancel());embruns.replaceChildren();nage.classList.remove('saute-la');nage.style.setProperty('--x','50%');nage.style.setProperty('--k','1');
 if(calm||!enVue)return;const Y=y=>`translateY(${y}%)`,fin=()=>{if(moi!==tour)throw 0},petit=innerWidth<700;let y=18;
 const attend=ms=>corps.animate([{transform:Y(y)},{transform:Y(y)}],{duration:ms,fill:'forwards'}).finished.then(fin);
 const va=(v,ms,e)=>{const a=corps.animate([{transform:Y(y)},{transform:Y(v)}],{duration:ms,easing:e,fill:'forwards'});y=v;return a.finished.then(fin)};
 const flotte=n=>corps.animate([{transform:Y(y)},{transform:Y(y-3)+' rotate(-1.5deg)',offset:.3},{transform:Y(y+3)+' rotate(1.5deg)',offset:.75},{transform:Y(y)}],{duration:3400,iterations:n,easing:'ease-in-out',fill:'forwards'}).finished.then(fin);
-const gicle=(t,ms)=>jets.forEach(j=>j.animate([{opacity:0,transform:`scale(${t*.35},${t*.15})`},{opacity:1,transform:`scale(${t*.9},${t})`,offset:.3,easing:'ease-in'},{opacity:1,transform:`scale(${t},${t*.55})`,offset:.72},{opacity:0,transform:`scale(${t*1.05},${t*.1})`}],{duration:ms,easing:'ease-out'}));
+/* chaque goutte part de la surface, retombe derrière la vague, pointe à l'opposé de sa course */
+const gicle=(force,nb)=>{const N=nage.offsetWidth,g=3.6*N;for(let i=0;i<nb;i++){const c=(i+.5)/nb*2-1+(Math.random()-.5)*.25,v=force*N*(2.4-.5*c*c)*(.78+Math.random()*.25),vx=c*force*N*1.45,d=2*v/g*1.12,t=N*(.016+Math.random()**2*.05)*(force<.8?.8:1),pas=[];
+for(let q=0;q<=10;q++){const u=d*q/10,vy=-v+g*u;pas.push({transform:`translate(${(c*N*.2+vx*u).toFixed(1)}px,${(N*.03-v*u+g*u*u/2).toFixed(1)}px) rotate(${(Math.atan2(vy,vx)*57.3-90).toFixed(1)}deg)`,opacity:1})}
+embruns.insertAdjacentHTML('beforeend',`<svg width="${(t*2).toFixed(1)}" height="${(t*3).toFixed(1)}" viewBox="-10 -18 20 30" style="margin:${(-t*1.8).toFixed(1)}px 0 0 ${(-t).toFixed(1)}px;transform-origin:50% 60%"><path fill="${['#5DBFF0','#7FCDF4','#A5DDF8','#5DBFF0'][i%4]}" d="M0-18C2-9 10-4 10 3A10 9.500 0 0 1-10 3C-10-4-2-9 0-18Z"/></svg>`);
+const e=embruns.lastChild;e.animate(pas,{duration:d*1000,delay:Math.random()*90,easing:'linear'}).finished.then(()=>e.remove()).catch(()=>{})}};
 const place2=(x,k)=>{nage.style.setProperty('--x',x+'%');nage.style.setProperty('--k',k)};
-const plonge=async()=>{await va(y-6,320,'ease-out');setTimeout(()=>moi===tour&&gicle(.5,700),260);await va(104,620,'cubic-bezier(.5,0,.8,.5)')};
-const guette=async(x,k)=>{place2(x,k);await attend(700);await va(30,750,'cubic-bezier(.2,.9,.3,1.2)');await flotte(.6);y=30;await va(104,560,'ease-in')};
-const bondit=async(x,k)=>{place2(x,k);await attend(700);nage.classList.add('saute-la');setTimeout(()=>moi===tour&&gicle(.95,1500),140);
+const plonge=async()=>{await va(y-6,320,'ease-out');setTimeout(()=>moi===tour&&gicle(.68,14),260);await va(104,620,'cubic-bezier(.5,0,.8,.5)')};
+const guette=async(x,k)=>{await attend(1450);place2(x,k);await attend(120);await va(30,750,'cubic-bezier(.2,.9,.3,1.2)');await flotte(.6);y=30;await va(104,560,'ease-in')};
+const bondit=async(x,k)=>{await attend(1450);place2(x,k);await attend(120);nage.classList.add('saute-la');setTimeout(()=>moi===tour&&gicle(.98,30),140);
 const N=nage.offsetWidth,place3=nage.offsetTop+nage.offsetHeight-notule.offsetTop-notule.offsetHeight-16,haut=Math.max(-.2,Math.min(.24,place3/(N*k)-.92))*100; // jamais sur le texte
 
 await corps.animate([{transform:'translate(-10%,104%) rotate(-10deg)',easing:'cubic-bezier(.15,.7,.4,1)'},{transform:`translate(0,${-haut}%) rotate(0deg)`,offset:.42,easing:'cubic-bezier(.6,0,.85,.5)'},{transform:'translate(12%,104%) rotate(26deg)'}],{duration:1900,fill:'forwards'}).finished.then(fin);
-nage.classList.remove('saute-la');gicle(.55,800);y=104};
-(async()=>{await flotte(1);for(;;){await plonge();await guette(petit?25:21,petit?.62:.7);await bondit(petit?66:74,petit?.72:.82);await guette(petit?72:36,petit?.55:.6);place2(50,1);await attend(900);gicle(.6,900);await va(18,900,'cubic-bezier(.2,.9,.3,1.15)');await flotte(2)}})().catch(()=>{})};
+nage.classList.remove('saute-la');gicle(.78,18);y=104};
+(async()=>{await flotte(1);for(;;){await plonge();await guette(petit?25:21,petit?.62:.7);await bondit(petit?66:74,petit?.72:.82);await guette(petit?72:36,petit?.55:.6);place2(50,1);await attend(900);gicle(.72,14);await va(18,900,'cubic-bezier(.2,.9,.3,1.15)');await flotte(2)}})().catch(()=>{})};
 new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v!==enVue||!tour){enVue=v;nageur()}}).observe($('haut'));
 const scene=[...document.querySelectorAll('.stage img')],montre=i=>scene.forEach(e=>e.classList.toggle('on',e.dataset.s===i));montre('0');
 const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&montre(x.target.dataset.i)),{rootMargin:'-45% 0px -45% 0px'});
