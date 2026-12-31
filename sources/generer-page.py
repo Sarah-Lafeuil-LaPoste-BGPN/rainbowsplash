@@ -6,9 +6,12 @@ def wave(col,amp,h,cls,p):
     return f'<div class="wave {cls}" data-p="{p}" aria-hidden="true"><svg viewBox="0 0 1440 {h}" preserveAspectRatio="none"><path fill="{col}" d="{d}"/></svg></div>'
 import random; random.seed(4)
 def bulles(n,ps,bord=True,haut=4):
+    # bord : bulles dans les marges, jamais derrière le texte (RGAA 3.2)
     o=""
     for i in range(n):
-        s=random.choice([10,14,20,30,46]); o+=f'<i class="b" data-p="{random.choice(ps)}" style="left:{random.choice([random.randint(0,3),random.randint(94,97)]) if bord else random.randint(2,96)}%;top:{random.randint(haut,94)}%;width:{s}px;height:{s}px"></i>'
+        s=random.choice([18,24,34,50,78]);c="bl" if s>60 else random.choice(["bm","bs"])
+        pos=f"{random.choice(['left','right'])}:calc(50% + min(580px,50% - 20px) + 6px + max(0px,50% - 600px)*{random.random()*.8:.2f})" if bord else f"left:{random.randint(2,94)}%"
+        o+=f'<i class="b {c}" data-p="{random.choice(ps)}" style="{pos};top:{random.randint(haut,94)}%;width:{s}px;height:{s}px"></i>'
     return o
 CSS='''
 *{box-sizing:border-box;min-width:0}
@@ -52,8 +55,7 @@ section{position:relative;overflow-x:clip}
 .wave{position:absolute;left:0;width:100%;bottom:0;overflow:hidden;pointer-events:none}
 .wave svg{display:block;width:200%;height:100%}
 .w1{height:240px;z-index:2}.w2{height:180px;z-index:3}.w3{height:130px;z-index:5;bottom:-46px}
-.b{position:absolute;border-radius:50%;border:2px solid #ffffff8c;background:#ffffff24;pointer-events:none}
-.b::after{content:"";position:absolute;left:22%;top:18%;width:24%;height:24%;border-radius:50%;background:#ffffffb8}
+.b{position:absolute;background:center/contain no-repeat;pointer-events:none}.bl{background-image:url(img/bulle_l.webp)}.bm{background-image:url(img/bulle_m.webp)}.bs{background-image:url(img/bulle_s.webp)}
 .story{background:linear-gradient(#5DBFF0,#1B6FB3);padding:90px 0 70px}
 .story .tete{max-width:640px;display:grid;gap:14px}
 .duo{display:grid;gap:40px}
@@ -216,7 +218,7 @@ H=f'''<!DOCTYPE html>
 <div class="star" data-p=".3"><div><img src="img/face.webp" width="760" height="760"{alt("alt1")}></div></div>
 {wave("#5DBFF0",34,130,"w3","0")}
 </section>
-<section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False)}
+<section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False,17)}
 <div class="in"><div class="tete"><h2{t("sh")}</h2><p{t("sp")}</p></div>
 <div class="duo"><div class="stage" aria-hidden="true"><img class="ef" data-s="3" src="img/splash_xl.webp" alt="">{"".join(f'<img data-s="{i}" src="img/{p}.webp" alt="">' for i,p in enumerate(P))}<img class="pt" data-s="1" src="img/exclamation.webp" alt=""><img class="co" data-s="3" src="img/coeur_l.webp" alt=""></div>
 <div class="steps">{"".join(f'<div class="step" data-i="{i}"><img src="img/{p}.webp" alt="" loading="lazy" width="760" height="760"><div class="bub"><h3{t(f"s{i}h")}</h3><p{t(f"s{i}p")}</p></div></div>' for i,p in enumerate(P))}</div></div></div></section>
