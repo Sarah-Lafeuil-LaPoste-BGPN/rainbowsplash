@@ -7,7 +7,7 @@ def css(debut,fin): return re.search(re.escape(debut)+r".*?(?="+re.escape(fin)+"
 CSS=css("*{box-sizing","header nav{display:flex")+css(".sr{position","section{position")+css("footer{background","@keyframes flot")
 CSS+='''body{background:#EAF6FE}main{padding:56px 0 80px}main .in{max-width:760px;display:grid;gap:36px}
 main section{display:grid;gap:10px;overflow:visible}h1{font-size:clamp(34px,5vw,50px)}h2{font-size:26px}main a{color:#175E99;font-weight:700}main a:hover{text-decoration-thickness:3px}
-footer :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #081E3C}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{position:relative;margin-top:44px}footer::before{content:"";position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 44' preserveAspectRatio='none'%3E%3Cpath fill='%23EBD7A6' d='M0 26Q360 -12 760 24T1440 12V44H0Z'/%3E%3C/svg%3E") center/100% 100%}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 '''
 # clé : (anglais, français). [texte](adresse) devient un lien.
 T={

@@ -1,7 +1,9 @@
 import re,base64,shutil,os,json
 S="/mnt/project-files/site/";O="/mnt/project-files/site-en-ligne/"
-f=open("/tmp/w/f.css").read();b=re.findall(r"base64,([^)]*)\)",f)
-for n,d in zip(("baloo2-700","nunito"),b): open(O+f"fonts/{n}.woff2","wb").write(base64.b64decode(d))
+# Polices et icône : recréées seulement si leurs sources sont là, sinon on garde les fichiers déjà présents
+if os.path.exists("/tmp/w/f.css"):
+  f=open("/tmp/w/f.css").read();b=re.findall(r"base64,([^)]*)\)",f)
+  for n,d in zip(("baloo2-700","nunito"),b): open(O+f"fonts/{n}.woff2","wb").write(base64.b64decode(d))
 h=open(S+"index.html").read()
 h=re.sub(r'<meta name="claude:search".*?>\n','',h)
 h=re.sub(r'<link rel="preconnect".*?<link rel="stylesheet"[^>]*>','''<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,8 +22,9 @@ used=set(re.findall(r"img/([\w]+\.webp)",h));os.makedirs(O+"img")
 dyn=[x for x in os.listdir(S+"img")]
 for x in dyn: shutil.copyfile(S+"img/"+x,O+"img/"+x)
 for x in("logo.webp","favicon.png"): shutil.copyfile(S+x,O+x)
-from PIL import Image
-Image.open("/tmp/w/iS.png").resize((180,180),3).convert("RGBA").save(O+"apple-touch-icon.png")
+if os.path.exists("/tmp/w/iS.png"):
+  from PIL import Image
+  Image.open("/tmp/w/iS.png").resize((180,180),3).convert("RGBA").save(O+"apple-touch-icon.png")
 open(O+"vercel.json","w").write(json.dumps({"$schema":"https://openapi.vercel.sh/vercel.json","framework":None,"buildCommand":None,"cleanUrls":True,"headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"X-Frame-Options","value":"DENY"}]},{"source":"/(img/.*|logo.webp|favicon.png|apple-touch-icon.png|partage.png)","headers":[{"key":"Cache-Control","value":"public, max-age=86400"}]},{"source":"/fonts/(.*)","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]}]},indent=2)+"\n")
 open(O+"robots.txt","w").write("User-agent: *\nAllow: /\n")
 open(O+"404.html","w").write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Page not found, Splash</title><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.png"><style>@font-face{font-family:Nunito;font-weight:200 1000;src:url(/fonts/nunito.woff2)}body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;box-sizing:border-box;text-align:center;background:#EAF6FE;color:#0E2F5A;font:18px/1.5 Nunito,sans-serif}img{width:220px;height:auto}h1{margin:0}p{margin:0}a{margin-top:12px;padding:12px 24px;border-radius:99px;background:#175E99;color:#fff;font-weight:800;text-decoration:none}a:focus-visible{outline:3px solid #0E2F5A;outline-offset:3px}</style></head><body><img src="/img/soif.webp" width="760" height="760" alt=""><h1>This page has dried up</h1><p>The address may have changed. <span lang="fr">Cette page n’existe pas ou a changé d’adresse.</span></p><a href="/">Back to Splash</a></body></html>''')
