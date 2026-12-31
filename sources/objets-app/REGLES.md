@@ -1,6 +1,6 @@
 # Objets 3D dans le tableau de bord (demande de la personne, 31/12/2026)
 
-« pour le dashboard je voudrais réutiliser tous les objets 3D qu'on a sous la main ». Suivre cible.png (à gauche en cours de journée, à droite objectif atteint). Garder la mise en page et les textes actuels de la fenêtre, remplacer les pictogrammes plats. Les autres objets (verres, gourde, étoiles, réveil, zzz) sont déjà dans l'application.
+« pour le dashboard je voudrais réutiliser tous les objets 3D qu'on a sous la main ». Suivre cible.png (à gauche en cours de journée, à droite objectif atteint). Garder la mise en page et les textes actuels de la fenêtre, remplacer les pictogrammes plats. Verres et gourde : objets/verre-plein.png, verre-vide.png et gourde.png. Étoiles, réveil et zzz sont déjà dans l'application.
 
 | Endroit | Objet |
 |---|---|
