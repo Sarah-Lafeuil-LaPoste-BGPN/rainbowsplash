@@ -19,7 +19,7 @@ T={
 "b0":("Host","Hébergeur"),
 "b1":("Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, United States. Website: [vercel.com](https://vercel.com)","Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, États-Unis. Site : [vercel.com](https://vercel.com)"),
 "c0":("Copyright","Droits d’auteur"),
-"c1":("© 2026 Splash. All rights reserved for the mascot, the pictures and the text on this site. Please ask for permission before you reuse them.","© 2026 Splash. Tous droits réservés sur la mascotte, les images et les textes de ce site. Leur réutilisation demande une autorisation."),
+"c1":("© 2026 Splash. Mascot: PiMou. All rights reserved for the mascot, the pictures and the text on this site. Please ask for permission before you reuse them.","© 2026 Splash. Mascotte : PiMou. Tous droits réservés sur la mascotte, les images et les textes de ce site. Leur réutilisation demande une autorisation."),
 "c2":("The Baloo 2 and Nunito fonts belong to their authors. They are used under the [SIL Open Font License](https://openfontlicense.org).","Les polices Baloo 2 et Nunito appartiennent à leurs autrices et auteurs. Elles sont utilisées sous [licence SIL Open Font](https://openfontlicense.org)."),
 "c3":("Mac and macOS are trademarks of Apple Inc. Splash is not affiliated with Apple.","Mac et macOS sont des marques d’Apple Inc. Splash n’a aucun lien avec Apple."),
 "d0":("Your data","Vos données"),
