@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const f=async(n,w,h,s,o)=>{const p=await b.newPage({viewport:{width:w,height:h},deviceScaleFactor:s});await p.goto('file:///mnt/project-files/dmg/'+n+'.html');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);await p.screenshot({path:'/mnt/project-files/dmg/'+o})};
+await Promise.all([f('maquette',1468,522,2,'proposition-fenetre-installation-2.png'),f('fond',1400,900,1,'fond.png'),f('fond',1400,900,2,'fond@2x.png')]);await b.close()})()
