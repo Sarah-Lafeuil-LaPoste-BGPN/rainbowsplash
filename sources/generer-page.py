@@ -126,7 +126,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 @keyframes souffle{0%,100%{transform:scale(.8);opacity:.78}45%{transform:scale(1.12);opacity:1}}
 @keyframes flot{50%{transform:translate(-50%,-14px) rotate(2deg)}}
 @keyframes houle{to{transform:translateX(-25%)}}
-.pet [hidden]{display:none}.pet .fx.cour{width:160%;max-width:none}.jaillit{translate:0 -23%}.jaillit.saute{animation:jaillit .9s cubic-bezier(.2,.8,.3,1)}@keyframes jaillit{from{translate:0 14%}55%{translate:0 -36%}}
+.pet [hidden]{display:none}.pet .fx{max-width:none}.jaillit{translate:0 var(--h,-15%)}.jaillit.saute{animation:jaillit .9s cubic-bezier(.2,.8,.3,1)}@keyframes jaillit{from{translate:0 14%}55%{translate:0 calc(var(--h,-15%) - 5%)}}
 .mac:has(.jaillit) .say{bottom:304px}.pet:has(.jaillit) .ic{right:-36px;top:-14px}
 @keyframes pouf{from{transform:translateX(-50%) scale(.3);opacity:0}}
 /* Curseur bulle et boutons élastiques : le pointeur du système reste toujours visible */
@@ -146,7 +146,7 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .fx.on{animation:pouf .5s ease-out}.saute{animation:saute .7s ease-in-out}
 .calm *{animation:none!important;transition:none!important}.calm .cl img{animation:derive var(--d) linear var(--r) infinite paused!important}.calm{scroll-behavior:auto}
 @media(max-width:820px){header nav{display:none}}
-@media(max-width:700px){.demo .b,.calmos .b,.suivi .b{display:none}.doc{width:74%;height:200px;top:60px}.step{grid-template-columns:1fr}.step img{width:200px}.pet{width:200px;height:200px}.say{bottom:222px}.mac{height:570px}.mac:has(.jaillit) .say{bottom:262px}.pet:has(.jaillit) .ic{right:-8px;top:-14px}.say::after{right:84px}}
+@media(max-width:700px){.demo .b,.calmos .b,.suivi .b{display:none}.doc{width:74%;height:200px;top:60px}.step{grid-template-columns:1fr}.step img{width:200px}.pet{width:200px;height:200px}.say{bottom:222px}.mac{height:570px}.mac:has(.jaillit) .say{bottom:262px}.pet:has(.jaillit) .ic{right:-22px;top:-6px}.say::after{right:84px}}
 @media(max-width:1060px){#calme{width:44px;padding:0}#calme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(max-width:480px){header .in{gap:10px}.hero{height:800px}}
 @media(min-width:960px){
@@ -241,11 +241,11 @@ H=f'''<!DOCTYPE html>
 <main id="contenu">
 <section class="hero" id="haut">
 <div class="soleil" aria-hidden="true"><i></i></div>
-<div class="cl" data-p=".3" style="top:17%;width:min(330px,46vw);opacity:.72;--d:240s;--r:-52s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
-<div class="cl" data-p=".5" style="top:11%;width:min(230px,34vw);opacity:.62;--d:390s;--r:-320s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
-<div class="cl" data-p=".4" style="top:45%;width:min(270px,40vw);opacity:.68;--d:310s;--r:-227s" aria-hidden="true"><img src="img/nuage_3.webp" alt=""></div>
-<div class="cl" data-p=".62" style="top:2%;width:min(130px,22vw);opacity:.45;--d:680s;--r:-231s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
-<div class="cl" data-p=".45" style="top:49%;width:min(165px,26vw);opacity:.52;--d:540s;--r:-97s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
+<div class="cl" data-p=".3" style="top:17%;width:min(330px,46vw);opacity:.48;--d:240s;--r:-52s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
+<div class="cl" data-p=".5" style="top:11%;width:min(230px,34vw);opacity:.4;--d:390s;--r:-320s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
+<div class="cl" data-p=".4" style="top:45%;width:min(270px,40vw);opacity:.44;--d:310s;--r:-227s" aria-hidden="true"><img src="img/nuage_3.webp" alt=""></div>
+<div class="cl" data-p=".62" style="top:2%;width:min(130px,22vw);opacity:.28;--d:680s;--r:-231s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
+<div class="cl" data-p=".45" style="top:49%;width:min(165px,26vw);opacity:.34;--d:540s;--r:-97s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
 <div class="in"><h1{t("h1")}</h1><p{t("lede")}</p>
 <div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
 {wave("#A5DDF8",46,240,"w1",".34")}
@@ -255,14 +255,14 @@ H=f'''<!DOCTYPE html>
 </section>
 <section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False,17)}
 <div class="in"><div class="tete"><h2{t("sh")}</h2><p{t("sp")}</p></div>
-<div class="duo"><div class="stage" aria-hidden="true"><img class="ef" data-s="3" src="img/splash_xl_arriere.webp" alt="">{"".join(f'<img data-s="{i}" src="img/{p}.webp" alt="">' for i,p in enumerate(P))}<img class="ef" data-s="3" src="img/splash_xl_avant.webp" alt=""><img class="pt" data-s="1" src="img/exclamation.webp" alt=""><img class="co" data-s="3" src="img/coeur_l.webp" alt=""></div>
+<div class="duo"><div class="stage" aria-hidden="true"><img class="ef" data-s="3" src="img/eclaboussure_5_arriere.webp" alt="">{"".join(f'<img data-s="{i}" src="img/{p}.webp" alt="">' for i,p in enumerate(P))}<img class="ef" data-s="3" src="img/eclaboussure_5_avant.webp" alt=""><img class="pt" data-s="1" src="img/exclamation.webp" alt=""><img class="co" data-s="3" src="img/coeur_l.webp" alt=""></div>
 <div class="steps">{"".join(f'<div class="step" data-i="{i}"><img src="img/{p}.webp" alt="" loading="lazy" width="760" height="760"><div class="bub"><h3{t(f"s{i}h")}</h3><p{t(f"s{i}p")}</p></div></div>' for i,p in enumerate(P))}</div></div></div></section>
 <section class="demo" id="essai">{bulles(8,["-.15",".12"])}
 <div class="in"><div class="txt"><h2{t("dh")}</h2><p{t("dp")}</p></div>
 <div class="mac"><div class="bar"><span><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C5 5 1 9 1 13a7 7 0 0 0 14 0C15 9 11 5 8 0z" fill="#1B6FB3"/></svg><span id="compte">2/6</span></span><span aria-hidden="true" id="heure">11:40</span></div>
 <div class="doc" aria-hidden="true"><i style="width:60%"></i><i></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:48%"></i><i style="width:88%"></i><i style="width:70%"></i></div>
 <div class="say"><p id="mot" role="status">{T["m2"][0]}</p><div id="rep"></div></div>
-<div class="pet"><img class="fx" id="fx" src="img/splash_xs.webp" alt="" hidden><img id="pose" src="img/alerte.webp" alt=""><img class="fx fxa" id="fxa" src="img/splash_xl_avant.webp" alt="" hidden><img class="ic" id="ic" src="img/exclamation.webp" alt="" style="width:24px"></div></div>
+<div class="pet"><img class="fx" id="fx" src="img/splash_xs.webp" alt="" hidden><img id="pose" src="img/alerte.webp" alt=""><img class="fx fxa" id="fxa" src="img/eclaboussure_5_avant.webp" alt="" hidden><img class="ic" id="ic" src="img/exclamation.webp" alt="" style="width:24px"></div></div>
 <p><small{t("ex")}</small></p></div></section>
 <section class="calmos" id="discretion">{bulles(9,["-.2",".18"])}
 <div class="in"><h2{t("rh")}</h2><ul class="regles">{"".join(f'<li><h3{t(f"r{i}h")}</h3><p{t(f"r{i}p")}</p></li>' for i in range(6))}</ul></div></section>
@@ -301,7 +301,7 @@ addEventListener('scroll',demande,{passive:true});addEventListener('resize',dema
 const scene=[...document.querySelectorAll('.stage img')],montre=i=>scene.forEach(e=>e.classList.toggle('on',e.dataset.s===i));montre('0');
 const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&montre(x.target.dataset.i)),{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.step').forEach(e=>vue.observe(e));
-let n=2,attente=0;const taille=['xs','s','m','m','l','xl'],larg=[150,190,230,250,300,380],heures=[[9,30],[10,10],[11,40],[13,10],[14,40],[16,10],[17,40]];let etat=()=>{};
+let n=2,attente=0;const jet=[2,2,2,3,4,5],larg=['112%','112%','122%','134%','146%','160%'],bas=['-22px','-22px','-24px','-42px','-48px','-26px'],haut=['-6%','-6%','-7%','-10%','-12%','-15%'],heures=[[9,30],[10,10],[11,40],[13,10],[14,40],[16,10],[17,40]];let etat=()=>{};
 const pose=(p,ic)=>{$('fxa').hidden=true;$('pose').classList.remove('jaillit');$('pose').src=`img/${p}.webp`;$('ic').hidden=!ic;if(ic){$('ic').src=`img/${ic}.webp`;$('ic').style.width=ic==='exclamation'?'24px':'64px'}};
 const dit=t=>{$('mot').textContent=t};
 const boutons=(l,foc)=>{const z=$('rep');z.replaceChildren(...l.map(([t,c,f])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);return b}));if(foc)z.firstChild.focus({preventScroll:true})};
@@ -309,8 +309,9 @@ const maj=()=>{$('compte').textContent=n+'/6';$('heure').textContent=new Date(20
 const rappel=foc=>{etat=()=>rappel(false);$('fx').hidden=true;maj();pose('alerte','exclamation');dit(mots('m'+(n%3)));boutons([[mots('b1'),'pri',ajoute],[mots('b2'),'sec',tard]],foc)};
 const tard=(e,foc=true)=>{etat=()=>tard(null,false);pose('neutre','reveil');dit(mots('mt'));boutons([[mots('b3'),'sec',()=>rappel(true)]],foc)};
 const annule=()=>{clearTimeout(attente);n--;rappel(true)};
-const fete=()=>{const f=$('fx'),fin=n===6;f.src=fin?'img/splash_xl_arriere.webp':`img/splash_${taille[n-1]}.webp`;f.style.width=fin?'':larg[n-1]+'px';f.classList.toggle('cour',fin);$('fxa').classList.add('cour');pose('saut',fin?'etoile_l':'coeur_l');f.hidden=false;$('fxa').hidden=!fin;for(const x of [f,$('fxa')]){x.classList.remove('on');void x.offsetWidth;x.classList.add('on')}
-$('pose').classList.toggle('jaillit',fin);$('pose').classList.remove('saute');void $('pose').offsetWidth;$('pose').classList.add('saute')};
+const fete=()=>{const f=$('fx'),a=$('fxa'),k=n-1;pose('saut',n===6?'etoile_l':'coeur_l');
+for(const [x,q] of [[f,'arriere'],[a,'avant']]){x.src=`img/eclaboussure_${jet[k]}_${q}.webp`;x.style.width=larg[k];x.style.bottom=bas[k];x.hidden=false;x.classList.remove('on');void x.offsetWidth;x.classList.add('on')}
+const z=$('pose');z.style.setProperty('--h',haut[k]);z.classList.remove('saute');z.classList.add('jaillit');void z.offsetWidth;z.classList.add('saute')};
 const ajoute=()=>{n++;maj();$('fx').hidden=true;pose('boire');reponse(true);clearTimeout(attente);attente=setTimeout(fete,calm?0:900)};
 const reponse=foc=>{etat=()=>{maj();reponse(false)};const fin=n===6;
 dit(fin?mots('mf'):mots('mm').replace('{n}',n).replace('{v}',n+(n>1?'\\u00a0verres':'\\u00a0verre')));
