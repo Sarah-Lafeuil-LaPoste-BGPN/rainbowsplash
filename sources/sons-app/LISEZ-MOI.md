@@ -1,10 +1,11 @@
 # Sons de Splash
 
-Statut au 31/12/2026 : ambiance `lagon` CHOISIE par la personne. À intégrer : `m4a/lagon/` (14 fichiers). Les autres ambiances restent en réserve.
+Statut au 31/12/2026 : `lagon` CHOISIE par la personne, seule ambiance à intégrer : `m4a/lagon/`, 14 fichiers. Son `boire` : version « Petites bulles », choisie le même jour. `baleine` et `poche` mises de côté. `essais/` : anciennes versions de `boire`, à ne pas embarquer.
 
 - `generer-sons.py DOSSIER` : fabrique tout. Sons calculés, sans échantillon ni banque de sons.
 - `m4a/<ambiance>/` : fichiers pour l'application. `wav/` : originaux 48 kHz, 16 bits, stéréo. `page/mp3/` : page d'écoute.
-- Ambiances : `lagon` (gouttes et kalimba), `baleine` (petite voix), `poche` (bips années 80).
+- Ambiances : `lagon` (gouttes et kalimba), `baleine` (chants glissés, sifflements de béluga, écho sous-marin). `poche` (bips années 80) est écartée, fichiers conservés.
+- `baleine/rappel-beluga` et `baleine/rappel-souffle` : variantes du rappel, à départager par la personne.
 
 | Fichier | Moment | Origine dans le code |
 | --- | --- | --- |
@@ -23,7 +24,7 @@ Règles : rien au repos, rien en boucle, un seul son à la fois. Silence en visi
 Verre et pause proposés ensemble : `rappel` seul. Interrupteur et volume propres à Splash.
 Chaque son double un signal visible et une annonce VoiceOver. Avec VoiceOver actif, l'annonce ne doit pas être couverte : à tester.
 À vérifier sur le Mac : un mode Concentration ne coupe peut-être pas les sons joués par une application.
-Mesures : de 0,2 à 2,5 s, sonie de -30 à -22 LUFS, plus de 95% de l'énergie entre 300 et 3 000 Hz.
+Mesures : moins de 3 s, sonie de -30 à -22 LUFS, au moins 90% de l'énergie entre 300 et 3 000 Hz. Baleine : sons plus longs, le suivant doit remplacer le précédent en fondu.
 
 ## Premier lancement
 
