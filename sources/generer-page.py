@@ -43,7 +43,7 @@ header nav{display:flex;gap:4px}header nav a{padding:11px 12px;font-weight:700;t
 #lang-list button:hover,#lang-list [aria-current]{background:#EAF6FE}
 #lang-list [aria-current]::after{content:"";width:7px;height:13px;margin-right:4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px}
 section{position:relative;overflow-x:clip}
-.hero{height:max(720px,calc(100svh - 64px));max-height:980px;background:linear-gradient(#CDEEFD,#EAF8FF 46%,#BDE7FB 70%);overflow:hidden;overflow:clip}
+.hero{--mer:clamp(84px,13vh,130px);--nar:min(400px,74vw,46vh);box-sizing:border-box;min-height:clamp(600px,calc(100svh - 64px),980px);padding-bottom:calc(var(--mer) + .66*var(--nar));background:linear-gradient(#CDEEFD,#EAF8FF 46%,#BDE7FB 70%);overflow:hidden;overflow:clip}
 .hero .in{padding-top:clamp(28px,6vh,72px);z-index:3;text-align:center;display:grid;justify-items:center;gap:16px}
 .hero p{max-width:60ch;text-wrap:balance;font-size:clamp(17px,1.6vw,20px)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
@@ -53,12 +53,15 @@ section{position:relative;overflow-x:clip}
 .soleil{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 100% 0,#FFFDF4 0,#FFF4C9e6 9%,#FFF3C69e 21%,#FFF7DB57 38%,#FFFBEE00 58%)}
 .soleil i{position:absolute;right:-900px;top:-900px;width:1800px;height:1800px;background:repeating-conic-gradient(from 184deg,#fff0 0 5deg,#fffbe8b3 9deg,#fff0 14deg 19deg,#fffbe880 22deg,#fff0 27deg);-webkit-mask:radial-gradient(circle,#000 8%,#0009 30%,#0000 68%);mask:radial-gradient(circle,#000 8%,#0009 30%,#0000 68%);animation:rayons 24s ease-in-out infinite alternate}
 @keyframes rayons{from{transform:rotate(-4deg);opacity:.65}to{transform:rotate(5deg);opacity:1}}
-.star{position:absolute;left:50%;bottom:0;z-index:4;width:min(400px,74vw,46vh);transform-origin:50% 90%}
-.star>div{transform:translateX(-50%)}
+.star{position:absolute;left:50%;bottom:0;z-index:4;width:var(--nar);transform-origin:50% 90%}
+.star{left:var(--x,50%);bottom:var(--mer)}.star>div{position:relative;transform:translateX(-50%) scale(var(--k,1));transform-origin:50% 100%}
 .star img{width:100%}
+/* au repos, l'eau arrive sous le sourire de Splash */
+.nageur{position:relative;transform:translateY(18%)}.nageur .bond{position:absolute;inset:0;opacity:0}.star.saute-la .nageur img{opacity:0}.star.saute-la .nageur .bond{opacity:1}
+.star .jet{position:absolute;left:-14%;width:128%;max-width:none;bottom:-17%;opacity:0;transform-origin:50% 82%}
 .wave{position:absolute;left:0;width:100%;bottom:0;overflow:hidden;pointer-events:none}
 .wave svg{display:block;width:200%;height:100%}
-.w1{height:240px;z-index:2}.w2{height:180px;z-index:3}.w3{height:130px;z-index:5;bottom:-46px}
+.w1{height:240px;z-index:2;bottom:calc(var(--mer) - 30px)}.w2{height:180px;z-index:3;bottom:calc(var(--mer) - 20px)}.w3{height:130px;z-index:5;bottom:calc(var(--mer) - 46px);overflow:visible}.w3::after{content:"";position:absolute;inset:calc(100% - 1px) 0 auto;height:200px;background:#5DBFF0}
 .b{position:absolute;background:center/contain no-repeat;pointer-events:none}.bl{background-image:url(img/bulle_l.webp)}.bm{background-image:url(img/bulle_m.webp)}.bs{background-image:url(img/bulle_s.webp)}
 .story{background:linear-gradient(#5DBFF0,#1B6FB3);padding:90px 0 70px}
 .story .tete{max-width:640px;display:grid;gap:14px}
@@ -142,14 +145,14 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 /* place pour la bulle accrochée au coin d'un bouton : elle ne couvre aucun texte */
 .acts{gap:16px}.hero .acts,.fond .btn{margin-top:10px}.say{gap:26px}.say div{gap:14px}
 @keyframes saute{40%{transform:translateY(-46px)}}
-.star>div{animation:flot 6s ease-in-out infinite}.dodo>div{animation:flot 7.4s ease-in-out infinite}
+.dodo>div{animation:flot 7.4s ease-in-out infinite}
 .w1 svg{animation:houle 26s linear infinite}.w2 svg{animation:houle 18s linear infinite}.w3 svg{animation:houle 12s linear infinite}
 .fx.on{animation:pouf .5s ease-out}.saute{animation:saute .7s ease-in-out}
 .calm *{animation:none!important;transition:none!important}.calm .cl img{animation:derive var(--d) linear var(--r) infinite paused!important}.calm{scroll-behavior:auto}
 @media(max-width:820px){header nav{display:none}}
 @media(max-width:700px){.demo .b,.calmos .b,.suivi .b{display:none}.doc{width:74%;height:200px;top:60px}.step{grid-template-columns:1fr}.step img{width:200px}.pet{width:200px;height:200px}.say{bottom:222px}.mac{height:570px}.mac:has(.jaillit) .say{bottom:262px}.pet:has(.jaillit) .ic{right:-22px;top:-6px}.say::after{right:84px}}
 @media(max-width:1060px){#calme{width:44px;padding:0}#calme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
-@media(max-width:480px){header .in{gap:10px}.hero{height:800px}}
+@media(max-width:480px){header .in{gap:10px}}
 @media(min-width:960px){
 .duo{grid-template-columns:1fr 1fr;gap:60px}
 .stage{display:block;position:sticky;top:64px;height:calc(100vh - 64px)}
@@ -251,7 +254,7 @@ H=f'''<!DOCTYPE html>
 <div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
 {wave("#A5DDF8",46,240,"w1",".34")}
 {wave("#7FCDF4",40,180,"w2",".2")}
-<div class="star" data-p=".3"><div><img src="img/face.webp" width="760" height="760"{alt("alt1")}></div></div>
+<div class="star" id="nage" data-p=".3"><div><img class="jet" id="jetr" src="img/eclaboussure_5_arriere.webp" alt=""><div class="nageur" id="corps"><img src="img/face.webp" width="760" height="760"{alt("alt1")}><img class="bond" src="img/saut.webp" width="760" height="760" alt=""></div><img class="jet" id="jeta" src="img/eclaboussure_5_avant.webp" alt=""></div></div>
 {wave("#5DBFF0",34,130,"w3","0")}
 </section>
 <section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False,17)}
@@ -296,9 +299,27 @@ const place=()=>{prevu=false;const h=innerHeight,m=new Map();
 for(const c of couches){let r=m.get(c.s);if(!r)m.set(c.s,r=c.s.getBoundingClientRect());c.v=r.bottom>-200&&r.top<h+200;c.y=c.s.className==='hero'?Math.max(0,-r.top+64)*c.p:c.s.className==='fond'?-Math.max(0,r.bottom-h)*c.p:(h/2-(r.top+r.height/2))*c.p}
 for(const c of couches)if(c.v||calm)c.e.style.transform=calm?'':`translate3d(0,${c.y.toFixed(1)}px,0)`};
 const demande=()=>{if(!prevu&&!calm){prevu=true;requestAnimationFrame(place)}};
-const regle=()=>{R.classList.toggle('calm',calm);$('calme-mot').textContent=mots(calm?'play':'pause');place();if(calm)repose()};
+const regle=()=>{R.classList.toggle('calm',calm);$('calme-mot').textContent=mots(calm?'play':'pause');place();nageur();if(calm)repose()};
 $('calme').addEventListener('click',()=>{calm=!calm;try{localStorage.setItem('splash-calme',calm?'1':'0')}catch(e){}regle()});
 addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);
+/* Splash nage dans les vagues : il plonge, ressort la tête ailleurs, bondit, replonge */
+const nage=$('nage'),notule=document.querySelector('.hero .note'),corps=$('corps'),jets=[$('jetr'),$('jeta')];let tour=0,enVue=true;
+const nageur=()=>{const moi=++tour;[corps,...jets].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));nage.classList.remove('saute-la');nage.style.setProperty('--x','50%');nage.style.setProperty('--k','1');
+if(calm||!enVue)return;const Y=y=>`translateY(${y}%)`,fin=()=>{if(moi!==tour)throw 0},petit=innerWidth<700;let y=18;
+const attend=ms=>corps.animate([{transform:Y(y)},{transform:Y(y)}],{duration:ms,fill:'forwards'}).finished.then(fin);
+const va=(v,ms,e)=>{const a=corps.animate([{transform:Y(y)},{transform:Y(v)}],{duration:ms,easing:e,fill:'forwards'});y=v;return a.finished.then(fin)};
+const flotte=n=>corps.animate([{transform:Y(y)},{transform:Y(y-3)+' rotate(-1.5deg)',offset:.3},{transform:Y(y+3)+' rotate(1.5deg)',offset:.75},{transform:Y(y)}],{duration:3400,iterations:n,easing:'ease-in-out',fill:'forwards'}).finished.then(fin);
+const gicle=(t,ms)=>jets.forEach(j=>j.animate([{opacity:0,transform:`scale(${t*.35},${t*.15})`},{opacity:1,transform:`scale(${t*.9},${t})`,offset:.3,easing:'ease-in'},{opacity:1,transform:`scale(${t},${t*.55})`,offset:.72},{opacity:0,transform:`scale(${t*1.05},${t*.1})`}],{duration:ms,easing:'ease-out'}));
+const place2=(x,k)=>{nage.style.setProperty('--x',x+'%');nage.style.setProperty('--k',k)};
+const plonge=async()=>{await va(y-6,320,'ease-out');setTimeout(()=>moi===tour&&gicle(.5,700),260);await va(104,620,'cubic-bezier(.5,0,.8,.5)')};
+const guette=async(x,k)=>{place2(x,k);await attend(700);await va(30,750,'cubic-bezier(.2,.9,.3,1.2)');await flotte(.6);y=30;await va(104,560,'ease-in')};
+const bondit=async(x,k)=>{place2(x,k);await attend(700);nage.classList.add('saute-la');setTimeout(()=>moi===tour&&gicle(.95,1500),140);
+const N=nage.offsetWidth,place3=nage.offsetTop+nage.offsetHeight-notule.offsetTop-notule.offsetHeight-16,haut=Math.max(-.2,Math.min(.24,place3/(N*k)-.92))*100; // jamais sur le texte
+
+await corps.animate([{transform:'translate(-10%,104%) rotate(-10deg)',easing:'cubic-bezier(.15,.7,.4,1)'},{transform:`translate(0,${-haut}%) rotate(0deg)`,offset:.42,easing:'cubic-bezier(.6,0,.85,.5)'},{transform:'translate(12%,104%) rotate(26deg)'}],{duration:1900,fill:'forwards'}).finished.then(fin);
+nage.classList.remove('saute-la');gicle(.55,800);y=104};
+(async()=>{await flotte(1);for(;;){await plonge();await guette(petit?25:21,petit?.62:.7);await bondit(petit?66:74,petit?.72:.82);await guette(petit?72:36,petit?.55:.6);place2(50,1);await attend(900);gicle(.6,900);await va(18,900,'cubic-bezier(.2,.9,.3,1.15)');await flotte(2)}})().catch(()=>{})};
+new IntersectionObserver(l=>{const v=l[0].isIntersecting;if(v!==enVue||!tour){enVue=v;nageur()}}).observe($('haut'));
 const scene=[...document.querySelectorAll('.stage img')],montre=i=>scene.forEach(e=>e.classList.toggle('on',e.dataset.s===i));montre('0');
 const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&montre(x.target.dataset.i)),{rootMargin:'-45% 0px -45% 0px'});
 document.querySelectorAll('.step').forEach(e=>vue.observe(e));
