@@ -2,9 +2,9 @@
 
 Ce qui change dans Splash, de la version la plus récente à la plus ancienne. [Read in English](../CHANGELOG.md)
 
-## 1.0.0 (bientôt disponible)
+## 1.0.0 (31 décembre 2026)
 
-La première version de Splash, pour macOS 14 et versions suivantes, sur les Mac Intel et Apple.
+La [première version de Splash](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg), pour macOS 14 et versions suivantes, sur les Mac Intel et Apple.
 
 ### L’eau
 
@@ -14,7 +14,7 @@ La première version de Splash, pour macOS 14 et versions suivantes, sur les Mac
 
 ### Les pauses
 
-- Splash vous propose une pause de 5 minutes après 60 minutes d’écran. Vous pouvez changer ces deux durées ou désactiver les pauses.
+- Splash vous propose une pause de 5 minutes après 60 minutes d’écran. Vous pouvez attendre de 30 à 120 minutes, changer la durée de la pause ou désactiver les pauses.
 - Une pause et un verre prévus presque en même temps partagent un seul rappel.
 
 ### Les moments de calme
@@ -29,7 +29,7 @@ La première version de Splash, pour macOS 14 et versions suivantes, sur les Mac
 ### Les réglages
 
 - Choisissez votre objectif du jour, le délai entre deux rappels, la taille de Splash et le moment où Splash est visible.
-- Splash peut s’ouvrir à la connexion à votre Mac.
+- Splash peut s’ouvrir à la connexion à votre Mac. Ce réglage est désactivé au départ.
 - Les sons restent coupés tant que vous ne les activez pas.
 - L’application est en anglais et en français.
 
@@ -41,4 +41,5 @@ La première version de Splash, pour macOS 14 et versions suivantes, sur les Mac
 ### Vos données
 
 - Tout est enregistré sur votre Mac, sans compte à créer. Vous pouvez tout effacer depuis les réglages.
-- Avec votre accord, Splash lit une fois par semaine le numéro de la dernière version sur son site. Rien d’autre ne sort de votre Mac.
+- Vos verres, vos pauses, vos badges et vos réglages sont gardés quand vous installez une version plus récente.
+- Avec votre accord, Splash lit une fois par semaine le numéro de la dernière version sur son site. Vous pouvez aussi lancer la recherche depuis la page À propos. Rien d’autre ne sort de votre Mac.

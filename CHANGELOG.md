@@ -2,9 +2,9 @@
 
 What changes in Splash, latest first. [Lire en français](docs/CHANGELOG.fr.md)
 
-## 1.0.0 (coming soon)
+## 1.0.0 (31 December 2026)
 
-The first version of Splash, for macOS 14 or later, on Intel and Apple silicon Macs.
+The [first version of Splash](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg), for macOS 14 or later, on Intel and Apple silicon Macs.
 
 ### Water
 
@@ -14,7 +14,7 @@ The first version of Splash, for macOS 14 or later, on Intel and Apple silicon M
 
 ### Breaks
 
-- Splash suggests a 5-minute break after 60 minutes of screen time. You can change both, or turn breaks off.
+- Splash suggests a 5-minute break after 60 minutes of screen time. You can wait from 30 to 120 minutes, change the length of the break, or turn breaks off.
 - A break and a glass due at about the same time share one reminder.
 
 ### Quiet moments
@@ -29,7 +29,7 @@ The first version of Splash, for macOS 14 or later, on Intel and Apple silicon M
 ### Settings
 
 - Choose your daily goal, the time between reminders, the size of Splash and when it is visible.
-- Splash can open when you log in to your Mac.
+- Splash can open when you log in to your Mac. This is off until you turn it on.
 - Sounds are off until you turn them on.
 - The app is in English and French.
 
@@ -41,4 +41,5 @@ The first version of Splash, for macOS 14 or later, on Intel and Apple silicon M
 ### Your data
 
 - Everything is saved on your Mac, with no account. You can erase it all from the settings.
-- If you agree, Splash reads the latest version number on its website once a week. Nothing else leaves your Mac.
+- Your glasses, breaks, badges and settings are kept when you install a newer version.
+- If you agree, Splash reads the latest version number on its website once a week. You can also check by hand on the About page. Nothing else leaves your Mac.

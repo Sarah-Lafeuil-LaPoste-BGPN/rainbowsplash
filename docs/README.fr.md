@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app"><img src="images/chip-status-fr.png" height="26" alt="Bientôt disponible"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg"><img src="images/chip-download-fr.png" height="26" alt="Télécharger pour Mac"></a>
   <img src="images/chip-mac-fr.png" height="26" alt="macOS 14 et versions suivantes">
   <img src="images/chip-free-fr.png" height="26" alt="Gratuit">
   <img src="images/chip-lang-fr.png" height="26" alt="Anglais et français">
@@ -19,7 +19,22 @@
 
 Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac. Toutes les 90 minutes, elle vous propose un verre d’eau. Vous répondez en un clic et elle retourne flotter dans son coin.
 
-La version 1.0 est en cours de finition. Le téléchargement sera sur [rainbowsplash.app](https://rainbowsplash.app).
+## Installer Splash
+
+1. [Téléchargez Splash 1.0.0](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg) (fichier DMG, 9,9 Mo, gratuit).
+2. Ouvrez le fichier, puis faites glisser Splash dans le dossier Applications.
+3. Ouvrez Splash, qui vous salue depuis votre bureau.
+
+Splash demande macOS 14 ou une version suivante, sur un Mac Intel ou Apple. L’application est signée et validée par Apple.
+
+<details>
+<summary>Vérifier le fichier téléchargé (SHA-256)</summary>
+
+```
+6698a5b91a2e733b2d39184ebe662342c9e27aa07806827b2c1b9bb7da554dda
+```
+
+</details>
 
 ## Un rappel, de la bulle au plongeon
 
@@ -73,7 +88,7 @@ Ils récompensent vos jours avec Splash (7, 30, 100), vos objectifs (1, 10, 50) 
 
 ## Vos données
 
-Vos verres, vos pauses et vos badges sont enregistrés sur votre Mac. Il n’y a pas de compte à créer. Avec votre accord, Splash lira une fois par semaine le numéro de la dernière version sur son site. Rien d’autre ne sort de votre Mac.
+Vos verres, vos pauses et vos badges sont enregistrés sur votre Mac. Il n’y a pas de compte à créer. Avec votre accord, Splash lit une fois par semaine le numéro de la dernière version sur son site. Rien d’autre ne sort de votre Mac.
 
 ## Ce que contient ce dépôt
 
@@ -83,6 +98,7 @@ Ce dépôt contient le site web, mis en ligne par Vercel à chaque modification 
 |---|---|
 | `index.html`, `legal.html`, `404.html` | Les pages du site, en anglais et en français |
 | `img/`, `fonts/` | Les images et les polices du site |
+| `telecharger/`, `version.json` | L’application à télécharger et le numéro de sa dernière version |
 | `sources/` | Les scripts qui produisent les pages, ainsi que les règles et les images transmises à l’application |
 | `docs/` | Cette documentation et ses captures |
 

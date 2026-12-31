@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app"><img src="docs/images/chip-status-en.png" height="26" alt="Coming soon"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg"><img src="docs/images/chip-download-en.png" height="26" alt="Download for Mac"></a>
   <img src="docs/images/chip-mac-en.png" height="26" alt="macOS 14 or later">
   <img src="docs/images/chip-free-en.png" height="26" alt="Free">
   <img src="docs/images/chip-lang-en.png" height="26" alt="English and French">
@@ -19,7 +19,22 @@
 
 Splash is a little unicorn whale that lives on your Mac’s desktop. Every 90 minutes, it suggests a glass of water. You answer in one click and it goes back to floating in its corner.
 
-Version 1.0 is being finished. The download will be on [rainbowsplash.app](https://rainbowsplash.app).
+## Install Splash
+
+1. [Download Splash 1.0.0](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg) (DMG file, 9.9 MB, free).
+2. Open the file, then drag Splash into the Applications folder.
+3. Open Splash. It says hello from your desktop.
+
+Splash needs macOS 14 or later, on an Intel or Apple silicon Mac. The app is signed and notarized by Apple.
+
+<details>
+<summary>Check the downloaded file (SHA-256)</summary>
+
+```
+6698a5b91a2e733b2d39184ebe662342c9e27aa07806827b2c1b9bb7da554dda
+```
+
+</details>
 
 ## A reminder, from start to splash
 
@@ -73,7 +88,7 @@ They reward your days with Splash (7, 30, 100), your goals (1, 10, 50) and your 
 
 ## Your data
 
-Your glasses, breaks and badges are saved on your Mac. There is no account. If you agree, Splash will read the latest version number on its website once a week. Nothing else leaves your Mac.
+Your glasses, breaks and badges are saved on your Mac. There is no account. If you agree, Splash reads the latest version number on its website once a week. Nothing else leaves your Mac.
 
 ## What is in this repository
 
@@ -83,6 +98,7 @@ This repository holds the website, published by Vercel each time `main` changes.
 |---|---|
 | `index.html`, `legal.html`, `404.html` | The pages of the site, in English and French |
 | `img/`, `fonts/` | The images and fonts used by the site |
+| `telecharger/`, `version.json` | The app to download and its latest version number |
 | `sources/` | The scripts that generate the pages, plus the rules and images handed to the app |
 | `docs/` | This documentation and its screenshots |
 
