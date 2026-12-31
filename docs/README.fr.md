@@ -86,12 +86,18 @@ Ce dépôt contient le site web, mis en ligne par Vercel à chaque modification 
 | `sources/` | Les scripts qui produisent les pages, ainsi que les règles et les images transmises à l’application |
 | `docs/` | Cette documentation et ses captures |
 
-`sources/` et `docs/` figurent dans `.vercelignore` : ils ne sont pas publiés sur le site.
+`sources/`, `docs/` et les fichiers de texte à la racine (présentation, journal des versions et licence) figurent dans `.vercelignore` : ils ne sont pas publiés sur le site.
+
+## Journal des versions
+
+Consultez [ce qui change à chaque version](CHANGELOG.fr.md).
+
+## Licence
+
+Le code de ce dépôt est sous [licence MIT](../LICENSE). La mascotte, les images, les sons, les textes du site et le nom « Splash » n’en font pas partie : tous droits réservés. Demandez l’autorisation avant de les réutiliser. Les polices Baloo 2 et Nunito sont sous licence SIL Open Font License.
 
 ## Crédits
 
 Splash est un projet personnel de Theleaf, sans lien avec Apple. La mascotte est de Happy Fruit.
-
-© 2026 Splash. Mascotte et images : tous droits réservés. Les polices Baloo 2 et Nunito sont sous licence SIL Open Font License.
 
 Une question ou une idée ? Écrivez à [happyfruitstudio@gmail.com](mailto:happyfruitstudio@gmail.com).

@@ -86,12 +86,18 @@ This repository holds the website, published by Vercel each time `main` changes.
 | `sources/` | The scripts that generate the pages, plus the rules and images handed to the app |
 | `docs/` | This documentation and its screenshots |
 
-`sources/` and `docs/` are listed in `.vercelignore`, so they are not published on the site.
+`sources/`, `docs/` and the text files at the root (this page, the changelog and the license) are listed in `.vercelignore`, so they are not published on the site.
+
+## Changelog
+
+See [what changes in each version](CHANGELOG.md).
+
+## License
+
+The code in this repository is under the [MIT license](LICENSE). The mascot, the images, the sounds, the text of the website and the name “Splash” are not covered: all rights reserved. Please ask for permission before you reuse them. The Baloo 2 and Nunito fonts are under the SIL Open Font License.
 
 ## Credits
 
 Splash is a personal project by Theleaf, not affiliated with Apple. The mascot is by Happy Fruit.
-
-© 2026 Splash. The mascot and the images are all rights reserved. The Baloo 2 and Nunito fonts are under the SIL Open Font License.
 
 A question or an idea? Write to [happyfruitstudio@gmail.com](mailto:happyfruitstudio@gmail.com).
