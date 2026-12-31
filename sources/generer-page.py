@@ -145,7 +145,9 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .goutte{position:fixed;z-index:30;left:0;top:0;border-radius:50% 50% 50% 0;background:#7FCDF4;border:2px solid #175E99;pointer-events:none}
 .calm #bulle{display:none}
 /* place pour la bulle accrochée au coin d'un bouton : elle ne couvre aucun texte */
-.acts{gap:16px}.hero .acts,.fond .btn{margin-top:10px}.say{gap:26px}.say div{gap:14px}
+.acts{gap:16px}.hero .acts,.fond .acts{margin-top:10px}
+.or{background:#FFD25E;color:#0E2F5A;gap:9px}.or:hover{background:#FFE08F}.or svg{flex:none;transition:rotate .5s cubic-bezier(.3,1.9,.5,1)}.or:hover svg,.or:focus-visible svg{rotate:72deg}
+.fond{height:810px}@media(max-width:700px){.fond{height:900px}}.say{gap:26px}.say div{gap:14px}
 @keyframes saute{40%{transform:translateY(-46px)}}
 .dodo>div{animation:flot 7.4s ease-in-out infinite}
 /* chaque vague a sa longueur, sa vitesse et son point de départ ; à l'arrêt, elles restent décalées */
@@ -213,6 +215,7 @@ T={
 "q4":("What if I forget a day?","Que se passe-t-il si j’oublie une journée ?"),"q4r":("Nothing at all. Splash shows your average and does not count days in a row.","Rien du tout. Splash affiche votre moyenne et ne compte pas les jours d’affilée."),
 "q5":("Can I hide Splash?","Puis-je masquer Splash ?"),"q5r":("Yes, from the drop in the menu bar. You can then get your reminders as notifications.","Oui, depuis la goutte de la barre des menus. Vous pouvez alors recevoir vos rappels en notification."),
 "fh":("6 PM, Splash falls asleep","18 h, Splash s’endort"),"fp":("Its day ends with yours. See you tomorrow for the first glass!","Sa journée finit avec la vôtre. À demain pour le premier verre !"),"fb":("Back to the surface","Remonter à la surface"),
+"g1":("Enjoying Splash? With a free GitHub account, your star helps other people find it.","Splash vous plaît ? Avec un compte GitHub gratuit, votre étoile aide d’autres personnes à la découvrir."),"g2":("Star Splash on GitHub","Mettre une étoile sur GitHub"),
 "alt2":("Splash sleeps at the bottom of the sea, eyes closed","Splash dort au fond de l’eau, les yeux fermés"),"foot":("© 2026 Splash, your hydration companion on Mac","© 2026 Splash, votre compagnon d’hydratation sur Mac"),"legal":("Legal notice","Mentions légales"),
 "titre":("Splash for Mac","Splash pour Mac"),"desc":("Splash is a little unicorn whale that lives on your Mac’s desktop and reminds you to drink water.","Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac et vous rappelle de boire de l’eau."),
 "m0":("A little water break?","Une petite pause fraîcheur ?"),"m1":("How about a glass of water?","Et si vous buviez un verre d’eau ?"),"m2":("Time for a glass of water","C’est l’heure d’un verre d’eau"),
@@ -241,6 +244,7 @@ if SORTIE:
     "q6":("Will I keep my history after an update?","Vais-je garder mon historique après une mise à jour ?"),"q6r":("Yes. Your glasses, breaks, badges and settings stay on your Mac when you replace Splash with a newer version.","Oui. Vos verres, vos pauses, vos badges et vos réglages restent sur votre Mac quand vous remplacez Splash par une version plus récente."),
     })
 P=["soif","alerte","boire","saut"];V=[0,5,6,4,None,None,None]  # dimanche en premier ; en français le CSS le place à la fin, à venir
+DEPOT="https://github.com/Sarah-Lafeuil-LaPoste-BGPN/rainbowsplash"
 H=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -296,15 +300,15 @@ H=f'''<!DOCTYPE html>
 <div class="card"><h4{t("wm")}</h4><div class="sem" role="img"{lab("wb")}>{"".join(f'<div><i class="{"pl" if v else "vi" if v==0 else "av"}">{"" if v is None else f'<img src="img/o_{"plein" if v else "vide"}.webp" alt="">'}</i><span{t(f"j{i}")}</span><b>{v or "&nbsp;"}</b></div>' for i,v in enumerate(V))}</div></div>
 <div class="card large"><h4{t("wg")}</h4><ul class="ver">{"".join(f'<li><i class="pl"><img src="img/o_plein.webp" alt=""></i><span{t(f"g{i}")}</span></li>' for i in range(4))}<li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li><li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li></ul></div><div class="large gestes" aria-hidden="true"><span{t("b_a")}</span><span{t("b_u")}</span></div><div class="card large pau"><img src="img/o_tasse.webp" alt="" loading="lazy"><div><h4{t("b_p")}</h4><p{t("b_d")}</p></div></div></div></div><figcaption{t("wx")}</figcaption></figure></div></section>
 <section class="faq" id="questions"><div class="in"><h2{t("qh")}</h2><div>{"".join(f'<details{" open" if i==0 else ""}><summary{t(f"q{i}")}</summary><p{t(f"q{i}r")}</p></details>' for i in ([0,1,2,3,6,4,5] if SORTIE else range(6)))}</div></div></section>
-<section class="fond">{bulles(14,["-.1",".08"],False,42)}
-<div class="in"><h2{t("fh")}</h2><p{t("fp")}</p><a class="btn sec" href="#haut"{t("fb")}</a></div>
+<section class="fond">{bulles(14,["-.1",".08"],False,57)}
+<div class="in"><h2{t("fh")}</h2><p{t("fp")}</p><p{t("g1")}</p><div class="acts"><a class="btn or" href="{DEPOT}"><svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round" d="M10 1.800l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg><span{t("g2")}</span></a><a class="btn sec" href="#haut"{t("fb")}</a></div></div>
 <div class="sol s1" data-p="-.12" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#174A80" d="M0 170Q200 40 420 130T860 110T1440 60V300H0Z"/></svg></div>
 <div class="sol s2" data-p="-.06" aria-hidden="true"><svg viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#1F619C" d="M0 70Q300 0 640 80T1440 50V190H0Z"/></svg></div>
 <div class="dodo" data-p="-.04"><div><img src="img/neutre.webp" width="760" height="760" loading="lazy"{alt("alt2")}></div><span class="z" aria-hidden="true"><img src="img/z_1.webp" alt="" loading="lazy" style="left:0.0%;top:0.0%;width:39.5%"><img src="img/z_2.webp" alt="" loading="lazy" style="left:41.3%;top:42.2%;width:30.2%"><img src="img/z_3.webp" alt="" loading="lazy" style="left:74.2%;top:21.5%;width:25.8%"></span></div>
 <div class="sol s3" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#EBD7A6" d="M0 50Q360 0 760 46T1440 30V110H0Z"/><path fill="none" stroke="#FFF3D2" stroke-width="5" d="M0 52Q360 2 760 48T1440 32"/><path fill="none" stroke="#D3BA82" stroke-width="3" stroke-linecap="round" d="M250 58Q400 38 560 56M330 78Q470 62 640 80M900 82Q1040 92 1190 76"/></svg></div>
 <img class="mer" src="img/etoile_l.webp" alt="" style="left:11%;bottom:34px;width:96px;rotate:-14deg"><img class="mer" src="img/etoile_s.webp" alt="" style="right:13%;bottom:42px;width:62px;rotate:18deg"></section>
 </main>
-<footer><div class="in"><span{t("foot")}</span><nav{lab("pied")}><a href="#essai"{t("c1")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a><a href="https://rainbowsplash.app/legal"{t("legal")}</a></nav></div></footer>
+<footer><div class="in"><span{t("foot")}</span><nav{lab("pied")}><a href="#essai"{t("c1")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a><a href="{DEPOT}">GitHub</a><a href="https://rainbowsplash.app/legal"{t("legal")}</a></nav></div></footer>
 <div id="bulle" aria-hidden="true"><i><img src="img/face.webp" width="760" height="760" alt=""></i></div>
 '''
 JS='''<script>{
