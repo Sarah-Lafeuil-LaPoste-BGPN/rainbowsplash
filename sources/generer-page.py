@@ -87,12 +87,22 @@ section{position:relative;overflow-x:clip}
 .suivi{background:linear-gradient(#175E99,#12477A);color:#fff;padding:60px 0 100px}
 .suivi .in{display:grid;gap:40px;align-items:center}
 .suivi .txt{display:grid;gap:14px;max-width:56ch}
-.win{background:#EAF6FE;color:#0E2F5A;border-radius:26px;padding:24px;display:grid;gap:18px}
-.card{background:#fff;border:2px solid #A9D6F2;border-radius:22px;padding:22px}
-.ring{display:flex;flex-wrap:wrap;align-items:center;gap:20px}.ring svg{width:130px;flex:none}.ring b{font-size:20px;display:block}
-.bars{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:14px}
-.bars div{flex:1;display:grid;justify-items:center;gap:4px;font-size:14px;align-content:end}
-.bars i{width:100%;max-width:42px;border-radius:9px 9px 3px 3px;background:#1B6FB3}.bars b{font-size:15px}
+.fig{margin:0;display:grid;gap:12px}.fig figcaption{font-size:15px}
+.win{background:#EAF6FE;color:#0E2F5A;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px #0E2F5A40,0 30px 70px #06182F8c;display:grid;font-size:15px;line-height:1.35}
+.cote{display:none;position:relative;background:#B9E2FA;padding:14px 10px 220px}
+.feux{display:flex;gap:8px;padding:0 4px 22px}.feux i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.feux i+i{background:#FEBC2E}.feux i+i+i{background:#28C840}
+.nav{display:flex;align-items:center;gap:10px;padding:7px 9px;border-radius:10px;font-weight:800}.nav img{width:25px;height:25px;object-fit:contain}.feux+.nav{background:#fff}
+.eau{position:absolute;inset:auto 0 0;height:120px}.eau img{position:absolute;width:136px;left:50%;margin-left:-68px;bottom:104px;transform:scaleX(-1)}.eau svg{position:absolute;inset:0 0 auto;width:100%;height:20px;top:-19px}.onde{position:absolute;inset:0;opacity:.86}.eau b{position:absolute;inset:0;background:linear-gradient(#1B6FB3,#12508A)}
+.corps{padding:24px 18px;display:grid;gap:14px;align-content:start}.corps .large,.tete{grid-column:1/-1}
+.tete{display:flex;justify-content:space-between;align-items:center;gap:12px}.tete h3{font:800 28px/1.15 Nunito,sans-serif}.tete img{width:88px;flex:none}.corps p{color:#3A5878}
+.card{background:#fff;border:1px solid #A9D6F2;border-radius:20px;padding:16px}.card h4{font:800 16px/1.3 Nunito,sans-serif;margin:0 0 12px}
+.obj{display:flex;align-items:center;gap:14px}.ann{position:relative;width:96px;flex:none}.ann svg{display:block}.ann img{position:absolute;inset:20px;width:56px;height:56px;object-fit:contain}.nb{font-size:30px;line-height:1.1;font-weight:800}
+.sem,.ver{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:0;padding:0;list-style:none;text-align:center;font-size:13px}.ver{grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:12px 6px;font-weight:700;font-size:14px}
+.sem div,.ver li{display:grid;justify-items:center;align-content:start;gap:3px}.sem b{font-size:14px}
+.win .pl,.win .vi{display:block;width:100%;max-width:31px;height:38px;padding:3px;border-radius:9px;border:2px solid #1B6FB3;background:#CDE9FB}.win .vi{border:2px dashed #55799B;background:none}.ver .pl,.ver .vi{max-width:58px;height:66px;border-radius:14px;padding:5px}
+.pl img,.vi img{width:100%;height:100%;object-fit:contain;filter:saturate(1.35) contrast(1.12) brightness(.93)}
+@media(min-width:640px){.win{grid-template-columns:188px 1fr}.cote{display:block}}
+@media(min-width:700px){.corps{grid-template-columns:1fr 1.15fr;padding:28px 24px}}
 small{font-size:14px}
 .faq{background:linear-gradient(#12477A,#0E2F5A);color:#fff;padding:60px 0 80px}
 .faq .in{display:grid;gap:28px}
@@ -142,7 +152,8 @@ footer{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/s
 .stage img.co{width:90px;left:16%;top:26%}
 .steps{gap:0;margin:0}.step{grid-template-columns:1fr;min-height:78vh}.step img{display:none}
 .bub::before{content:"";position:absolute;left:-13px;top:50%;width:28px;height:28px;margin-top:-14px;background:#fff;transform:rotate(45deg);border-radius:4px}
-.suivi .in{grid-template-columns:5fr 6fr}}
+}
+@media(min-width:1140px){.suivi .in{grid-template-columns:4fr 9fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 '''
 NUAGE='<svg viewBox="0 0 200 90"><path fill="#fff" d="M30 86a28 28 0 0 1 4-55 40 40 0 0 1 74-10 32 32 0 0 1 52 20 23 23 0 0 1 8 45z"/></svg>'
@@ -174,9 +185,12 @@ T={
 "u2":("A day off or a day without a glass does not change that average. Only your active days count.","Un congé ou une journée sans verre ne change rien à cette moyenne. Seuls vos jours actifs comptent."),
 "u3":("In the works: breaks offered along with your glass of water, to step away from the screen for a few minutes.","En préparation : des pauses proposées avec le verre d’eau, pour quitter l’écran quelques minutes."),
 "u4":("In the works: 12 badges to collect, and surprises to dress up Splash. Once you earn a badge, it’s yours to keep.","En préparation : 12 badges à collectionner, et des surprises pour habiller Splash. Un badge obtenu reste à vous."),
-"a4":("4 glasses out of 6","4 verres bus sur 6"),"wh":("Today","Aujourd’hui"),"w1":("4 glasses out of 6","4 verres sur 6"),"w2":("Next reminder around 3:15 PM","Prochain rappel vers 15 h 15"),
-"wm":("5.5 glasses on average per active day","5,5 verres en moyenne par jour actif"),"wb":("Thursday 5 glasses, Friday 6, Monday 5, Tuesday 6","Jeudi 5 verres, vendredi 6, lundi 5, mardi 6"),
-"j0":("Thu","jeu."),"j1":("Fri","ven."),"j2":("Mon","lun."),"j3":("Tue","mar."),"wx":("Example figures","Chiffres d’exemple"),
+"wh":("Today","Aujourd’hui"),"n_b":("My badges","Mes badges"),"n_r":("Settings","Réglages"),"n_a":("About","À propos"),
+"w0":("Good afternoon","Bon après-midi"),"wd":("Wednesday, June 17","Mercredi 17 juin"),"w1":("glasses today","verres aujourd’hui"),"w2":("Next reminder: 3:15 PM","Prochain rappel : 15 h 15"),
+"wm":("5.5 glasses a day on average","5,5 verres par jour en moyenne"),"wb":("Thursday 5 glasses, Friday 6, weekend with no glasses, Monday 5, Tuesday 6, Wednesday 4 so far","Jeudi 5 verres, vendredi 6, week-end sans verre, lundi 5, mardi 6, mercredi 4 pour le moment"),
+"j0":("Thu","jeu."),"j1":("Fri","ven."),"j2":("Sat","sam."),"j3":("Sun","dim."),"j4":("Mon","lun."),"j5":("Tue","mar."),"j6":("Wed","mer."),
+"wg":("Today’s glasses","Vos verres du jour"),"g0":("9:15 AM","9 h 15"),"g1":("10:45 AM","10 h 45"),"g2":("12:20 PM","12 h 20"),"g3":("1:45 PM","13 h 45"),"g4":("To come","À venir"),
+"wx":("The Splash window, with example figures","La fenêtre de Splash, avec des chiffres d’exemple"),
 "qh":("Your questions","Vos questions"),
 "q0":("When can I install Splash?","Quand pourrai-je installer Splash ?"),"q0r":("The app is in the works, and a first prototype already runs on Mac. There is no release date yet.","L’application est en préparation, avec un premier prototype qui tourne déjà sur Mac. La date de sortie n’est pas encore fixée."),
 "q1":("Do I really have to drink 6 glasses?","Faut-il vraiment boire 6 verres ?"),"q1r":("The starting goal is 6 glasses of 25 cl (about 8 fl oz). You can change it or do without one. If your doctor has told you to limit how much you drink, follow their advice.","L’objectif de départ est de 6 verres de 25 cl. Vous pouvez le modifier ou vous en passer. Si votre médecin vous a conseillé de limiter les boissons, suivez son avis."),
@@ -198,7 +212,7 @@ T={k:(nbsp(a),nbsp(b)) for k,(a,b) in T.items()}
 def t(k): return f' data-t="{k}">{T[k][0]}'
 def lab(k): return f' data-t-label="{k}" aria-label="{T[k][0]}"'
 def alt(k): return f' data-t-alt="{k}" alt="{T[k][0]}"'
-P=["soif","alerte","boire","saut"];V=[5,6,5,6]
+P=["soif","alerte","boire","saut"];V=[5,6,0,0,5,6,4]
 H=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -246,8 +260,11 @@ H=f'''<!DOCTYPE html>
 <div class="in"><h2{t("rh")}</h2><ul class="regles">{"".join(f'<li><h3{t(f"r{i}h")}</h3><p{t(f"r{i}p")}</p></li>' for i in range(6))}</ul></div></section>
 <section class="suivi" id="suivi">{bulles(9,["-.22",".14"])}
 <div class="in"><div class="txt"><h2{t("uh")}</h2><p{t("u1")}</p><p{t("u2")}</p><p{t("u3")}</p><p{t("u4")}</p></div>
-<div class="win"><div class="card ring"><svg viewBox="0 0 130 130" role="img"{lab("a4")}><circle cx="65" cy="65" r="54" fill="none" stroke="#DCEBF7" stroke-width="15"/><circle cx="65" cy="65" r="54" fill="none" stroke="#1B6FB3" stroke-width="15" stroke-linecap="round" stroke-dasharray="226 340" transform="rotate(-90 65 65)"/><text x="65" y="80" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="44" fill="#0E2F5A">4</text></svg><div><h3{t("wh")}</h3><b{t("w1")}</b><span{t("w2")}</span></div></div>
-<div class="card"><h3{t("wm")}</h3><div class="bars" role="img"{lab("wb")}>{"".join(f'<div><b>{v}</b><i style="height:{v*18}px"></i><span{t(f"j{i}")}</span></div>' for i,v in enumerate(V))}</div></div><small{t("wx")}</small></div></div></section>
+<figure class="fig"><div class="win"><div class="cote" aria-hidden="true"><div class="feux"><i></i><i></i><i></i></div>{"".join(f'<div class="nav"><img src="img/{o}.webp" alt=""><span{t(k)}</span></div>' for o,k in (("o_soleil","wh"),("o_couronne","n_b"),("o_reveil","n_r"),("o_question","n_a")))}<div class="eau"><img src="img/neutre.webp" alt="" loading="lazy"><div class="onde"><svg viewBox="0 0 200 20" preserveAspectRatio="none"><path fill="#1B6FB3" d="M0 9q25-12 50 0t50 0 50 0 50 0v11H0z"/></svg><b></b></div></div></div>
+<div class="corps"><div class="tete"><div><h3{t("w0")}</h3><p{t("wd")}</p></div><img src="img/o_arc.webp" alt="" loading="lazy"></div>
+<div class="card obj"><div class="ann"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="#DCEBF7" stroke-width="10"/><circle cx="50" cy="50" r="43" fill="none" stroke="#1B6FB3" stroke-width="10" stroke-linecap="round" stroke-dasharray="180 271" transform="rotate(-90 50 50)"/></svg><img src="img/o_gourde.webp" alt="" loading="lazy"></div><div><b class="nb">4/6</b><p{t("w1")}</p><p{t("w2")}</p></div></div>
+<div class="card"><h4{t("wm")}</h4><div class="sem" role="img"{lab("wb")}>{"".join(f'<div><i class="{"pl" if v else "vi"}"><img src="img/o_{"plein" if v else "vide"}.webp" alt=""></i><span{t(f"j{i}")}</span><b>{v or "&nbsp;"}</b></div>' for i,v in enumerate(V))}</div></div>
+<div class="card large"><h4{t("wg")}</h4><ul class="ver">{"".join(f'<li><i class="pl"><img src="img/o_plein.webp" alt=""></i><span{t(f"g{i}")}</span></li>' for i in range(4))}<li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li><li><i class="vi"><img src="img/o_vide.webp" alt=""></i><span{t("g4")}</span></li></ul></div></div></div><figcaption{t("wx")}</figcaption></figure></div></section>
 <section class="faq" id="questions"><div class="in"><h2{t("qh")}</h2><div>{"".join(f'<details{" open" if i==0 else ""}><summary{t(f"q{i}")}</summary><p{t(f"q{i}r")}</p></details>' for i in range(6))}</div></div></section>
 <section class="fond">{bulles(14,["-.1",".08"],False,42)}
 <div class="in"><h2{t("fh")}</h2><p{t("fp")}</p><a class="btn sec" href="#haut"{t("fb")}</a></div>
