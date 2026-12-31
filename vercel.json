@@ -22,6 +22,15 @@
       ]
     },
     {
+      "source": "/(img/.*|logo.webp|favicon.png|apple-touch-icon.png|partage.png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
       "source": "/fonts/(.*)",
       "headers": [
         {
