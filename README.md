@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg"><img src="docs/images/chip-download-en.png" height="26" alt="Download for Mac"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg"><img src="docs/images/chip-download-en.png" height="26" alt="Download for Mac"></a>
   <img src="docs/images/chip-mac-en.png" height="26" alt="macOS 14 or later">
   <img src="docs/images/chip-free-en.png" height="26" alt="Free">
   <img src="docs/images/chip-lang-en.png" height="26" alt="English and French">
@@ -21,7 +21,7 @@ Splash is a little unicorn whale that lives on your Mac’s desktop. Every 90 mi
 
 ## Install Splash
 
-1. [Download Splash 1.0.0](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg) (DMG file, 9.9 MB, free).
+1. [Download Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg) (DMG file, 10.6 MB, free).
 2. Open the file, then drag Splash into the Applications folder.
 3. Open Splash. It says hello from your desktop.
 
@@ -31,7 +31,7 @@ Splash needs macOS 14 or later, on an Intel or Apple silicon Mac. The app is sig
 <summary>Check the downloaded file (SHA-256)</summary>
 
 ```
-6698a5b91a2e733b2d39184ebe662342c9e27aa07806827b2c1b9bb7da554dda
+b9f2bdae83177889bc87f5fe79f4bf29fd9b31d8b09bece4d78c38b5facfe5ce
 ```
 
 </details>

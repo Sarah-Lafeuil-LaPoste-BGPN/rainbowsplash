@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg"><img src="images/chip-download-fr.png" height="26" alt="Télécharger pour Mac"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg"><img src="images/chip-download-fr.png" height="26" alt="Télécharger pour Mac"></a>
   <img src="images/chip-mac-fr.png" height="26" alt="macOS 14 et versions suivantes">
   <img src="images/chip-free-fr.png" height="26" alt="Gratuit">
   <img src="images/chip-lang-fr.png" height="26" alt="Anglais et français">
@@ -21,7 +21,7 @@ Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac. Toutes
 
 ## Installer Splash
 
-1. [Téléchargez Splash 1.0.0](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg) (fichier DMG, 9,9 Mo, gratuit).
+1. [Téléchargez Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg) (fichier DMG, 10,6 Mo, gratuit).
 2. Ouvrez le fichier, puis faites glisser Splash dans le dossier Applications.
 3. Ouvrez Splash, qui vous salue depuis votre bureau.
 
@@ -31,7 +31,7 @@ Splash demande macOS 14 ou une version suivante, sur un Mac Intel ou Apple. L’
 <summary>Vérifier le fichier téléchargé (SHA-256)</summary>
 
 ```
-6698a5b91a2e733b2d39184ebe662342c9e27aa07806827b2c1b9bb7da554dda
+b9f2bdae83177889bc87f5fe79f4bf29fd9b31d8b09bece4d78c38b5facfe5ce
 ```
 
 </details>

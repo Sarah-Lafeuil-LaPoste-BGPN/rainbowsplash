@@ -2,6 +2,13 @@
 
 Ce qui change dans Splash, de la version la plus récente à la plus ancienne. [Read in English](../CHANGELOG.md)
 
+## 1.0.1 (31 décembre 2026)
+
+[Télécharger Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg)
+
+- Splash boit maintenant avec le son d’une vraie gorgée à la paille, et son animation suit ce son.
+- Le fichier téléchargé s’ouvre sur une fenêtre illustrée qui montre comment installer Splash.
+
 ## 1.0.0 (31 décembre 2026)
 
 La [première version de Splash](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg), pour macOS 14 et versions suivantes, sur les Mac Intel et Apple.

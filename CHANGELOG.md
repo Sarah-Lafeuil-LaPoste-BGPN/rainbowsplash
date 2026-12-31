@@ -2,6 +2,13 @@
 
 What changes in Splash, latest first. [Lire en français](docs/CHANGELOG.fr.md)
 
+## 1.0.1 (31 December 2026)
+
+[Download Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg)
+
+- Splash now drinks with the sound of a real sip through a straw, and its drinking animation follows the sound.
+- The downloaded file opens on an illustrated window that shows how to install Splash.
+
 ## 1.0.0 (31 December 2026)
 
 The [first version of Splash](https://rainbowsplash.app/telecharger/Splash-1.0.0.dmg), for macOS 14 or later, on Intel and Apple silicon Macs.
