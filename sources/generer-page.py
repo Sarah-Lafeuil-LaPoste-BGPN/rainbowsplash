@@ -241,11 +241,11 @@ H=f'''<!DOCTYPE html>
 <main id="contenu">
 <section class="hero" id="haut">
 <div class="soleil" aria-hidden="true"><i></i></div>
-<div class="cl" data-p=".3" style="top:17%;width:min(330px,46vw);opacity:.48;--d:240s;--r:-52s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
-<div class="cl" data-p=".5" style="top:11%;width:min(230px,34vw);opacity:.4;--d:390s;--r:-320s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
-<div class="cl" data-p=".4" style="top:45%;width:min(270px,40vw);opacity:.44;--d:310s;--r:-227s" aria-hidden="true"><img src="img/nuage_3.webp" alt=""></div>
-<div class="cl" data-p=".62" style="top:2%;width:min(130px,22vw);opacity:.28;--d:680s;--r:-231s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
-<div class="cl" data-p=".45" style="top:49%;width:min(165px,26vw);opacity:.34;--d:540s;--r:-97s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
+<div class="cl" data-p=".3" style="top:17%;width:min(330px,46vw);opacity:.64;--d:240s;--r:-52s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
+<div class="cl" data-p=".5" style="top:11%;width:min(230px,34vw);opacity:.55;--d:390s;--r:-320s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
+<div class="cl" data-p=".4" style="top:45%;width:min(270px,40vw);opacity:.6;--d:310s;--r:-227s" aria-hidden="true"><img src="img/nuage_3.webp" alt=""></div>
+<div class="cl" data-p=".62" style="top:2%;width:min(130px,22vw);opacity:.42;--d:680s;--r:-231s" aria-hidden="true"><img src="img/nuage_2.webp" alt=""></div>
+<div class="cl" data-p=".45" style="top:49%;width:min(165px,26vw);opacity:.48;--d:540s;--r:-97s" aria-hidden="true"><img src="img/nuage_1.webp" alt=""></div>
 <div class="in"><h1{t("h1")}</h1><p{t("lede")}</p>
 <div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
 {wave("#A5DDF8",46,240,"w1",".34")}
