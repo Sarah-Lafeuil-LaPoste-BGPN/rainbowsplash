@@ -1,0 +1,295 @@
+import re
+def wave(col,amp,h,cls,p):
+    d=f"M0 {h/2} "
+    for i in range(8): d+=f"q 90 {-amp if i%2==0 else amp} 180 0 "
+    d+=f"V{h} H0 Z"
+    return f'<div class="wave {cls}" data-p="{p}" aria-hidden="true"><svg viewBox="0 0 1440 {h}" preserveAspectRatio="none"><path fill="{col}" d="{d}"/></svg></div>'
+import random; random.seed(4)
+def bulles(n,ps,bord=True,haut=4):
+    o=""
+    for i in range(n):
+        s=random.choice([10,14,20,30,46]); o+=f'<i class="b" data-p="{random.choice(ps)}" style="left:{random.choice([random.randint(0,3),random.randint(94,97)]) if bord else random.randint(2,96)}%;top:{random.randint(haut,94)}%;width:{s}px;height:{s}px"></i>'
+    return o
+CSS='''
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;color-scheme:light;background:#0E2F5A;color:#0E2F5A;font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:24px}
+p{margin:0}a{color:inherit}
+.in{width:min(1160px,100% - 40px);margin-inline:auto;position:relative;z-index:1}
+.btn,button{font:800 16px/1.2 Nunito,system-ui,sans-serif;min-height:46px;padding:12px 22px;border:2px solid transparent;border-radius:26px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pri{background:#175E99;color:#fff}.pri:hover{background:#0E4470}
+.sec{background:#fff;color:#0E2F5A;border-color:#175E99}.sec:hover{background:#EAF6FE}
+:focus-visible{outline:3px solid #0E2F5A;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:#fff;padding:12px 18px;border-radius:12px}.skip:focus{top:12px}
+header .in{z-index:auto}header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:2px solid #A9D6F2}
+header .in{display:flex;align-items:center;gap:6px 22px;min-height:64px}
+.logo{font:700 26px/1 "Baloo 2",sans-serif;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center;gap:10px}.logo img{width:46px;height:46px}.logo:hover img{animation:saute2 .6s}@keyframes saute2{40%{transform:translateY(-5px) rotate(-5deg)}}
+header nav{display:flex;gap:4px}header nav a{padding:11px 12px;font-weight:700;text-decoration:none;border-radius:12px}header nav a:hover{background:#EAF6FE}
+#calme{padding:0 14px;min-height:36px;height:36px;font-size:15px;border:1px solid #6E8FAE;gap:8px;position:relative}#calme::before,.pill::before{content:"";position:absolute;inset:-6px 0}
+#calme svg{flex:none}.calm .ipause,html:not(.calm) .iplay{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.langs{position:relative;flex:none}
+.pill{position:relative;display:flex;gap:6px;height:36px;min-height:36px;padding:0 12px;border:1px solid #6E8FAE;background:#fff;color:#0E2F5A;font-size:15px;white-space:nowrap}.pill:hover,#calme:hover{background:#EAF6FE}
+.chevron{transition:rotate .15s}[aria-expanded=true]>.chevron{rotate:180deg}
+#lang-list{position:absolute;z-index:8;right:0;top:calc(100% + 10px);min-width:200px;margin:0;padding:8px;list-style:none;border:1px solid #A9D6F2;border-radius:20px;background:#fff;box-shadow:0 14px 34px #0e2f5a38}
+#lang-list[hidden]{display:none}
+#lang-list button{display:flex;justify-content:space-between;width:100%;min-height:46px;padding:0 14px;border:0;border-radius:12px;background:none;color:#0E2F5A;font-size:17px;font-weight:700}
+#lang-list button:hover,#lang-list [aria-current]{background:#EAF6FE}
+#lang-list [aria-current]::after{content:"";width:7px;height:13px;margin-right:4px;border:solid currentColor;border-width:0 2.5px 2.5px 0;rotate:45deg;translate:0 -2px}
+section{position:relative;overflow-x:clip}
+.hero{height:max(720px,calc(100svh - 64px));max-height:980px;background:linear-gradient(#CDEEFD,#EAF8FF 46%,#BDE7FB 70%);overflow:hidden}
+.hero .in{padding-top:clamp(28px,6vh,72px);z-index:3;text-align:center;display:grid;justify-items:center;gap:16px}
+.hero p{max-width:60ch;text-wrap:balance;font-size:clamp(17px,1.6vw,20px)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.note{font-size:15px!important;font-weight:700}
+.cl{position:absolute;z-index:1}.cl svg{display:block;width:100%}
+.star{position:absolute;left:50%;bottom:0;z-index:4;width:min(400px,74vw,46vh);transform-origin:50% 90%}
+.star>div{transform:translateX(-50%)}
+.star img{width:100%}
+.wave{position:absolute;left:0;width:100%;bottom:0;overflow:hidden;pointer-events:none}
+.wave svg{display:block;width:200%;height:100%}
+.w1{height:240px;z-index:2}.w2{height:180px;z-index:3}.w3{height:130px;z-index:5;bottom:-46px}
+.b{position:absolute;border-radius:50%;border:2px solid #ffffff8c;background:#ffffff24;pointer-events:none}
+.b::after{content:"";position:absolute;left:22%;top:18%;width:24%;height:24%;border-radius:50%;background:#ffffffb8}
+.story{background:linear-gradient(#5DBFF0,#1B6FB3);padding:90px 0 70px}
+.story .tete{max-width:640px;display:grid;gap:14px}
+.duo{display:grid;gap:40px}
+.stage{display:none}
+.step{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center}
+.bub{position:relative;background:#fff;border-radius:28px;padding:26px 28px;display:grid;gap:8px}
+.step:nth-child(odd) img{order:0}
+.steps{display:grid;gap:34px;margin-top:44px}
+.demo{background:linear-gradient(#1B6FB3,#175E99);color:#fff;padding:56px 0 90px}
+.demo .in{display:grid;gap:26px}.demo .txt{max-width:64ch;display:grid;gap:12px}
+.mac{border-radius:26px;overflow:hidden;background:linear-gradient(160deg,#EAF6FE,#B9E2FA 60%,#8CC8EE);border:3px solid #0E2F5A;color:#0E2F5A;position:relative;height:510px}
+.bar{display:flex;justify-content:flex-end;gap:16px;align-items:center;background:#fff;height:38px;padding:0 18px;font-weight:800;font-size:15px}
+.bar svg{width:13px;height:17px;margin-right:6px;vertical-align:-3px}
+.doc{position:absolute;left:4%;top:74px;width:46%;height:340px;background:#fff;border-radius:16px;border:2px solid #A9D6F2;padding:54px 26px;display:grid;gap:14px;align-content:start}
+.doc::before{content:"";position:absolute;left:18px;top:18px;width:12px;height:12px;border-radius:50%;background:#A9D6F2;box-shadow:20px 0 #A9D6F2,40px 0 #A9D6F2}
+.doc i{height:12px;border-radius:6px;background:#DCEFFB}
+.pet{position:absolute;right:5%;bottom:14px;width:240px;height:240px}
+.pet img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.pet .fx{inset:auto;left:50%;bottom:-8px;width:0;height:auto;transform:translateX(-50%)}
+.pet .ic{inset:auto;right:-6px;top:10px;width:58px;height:auto}
+.say{position:absolute;right:4%;bottom:262px;width:min(390px,92%);background:#fff;border-radius:24px;border:2px solid #A9D6F2;padding:18px 20px;display:grid;gap:14px}
+.say::after{content:"";position:absolute;right:104px;bottom:-13px;width:22px;height:22px;background:#fff;border:solid #A9D6F2;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.say p{font-weight:800;font-size:19px;line-height:1.3}.say div{display:flex;flex-wrap:wrap;gap:8px}.say button{padding:10px 16px;font-size:15px;min-height:44px}
+.demo .acts{justify-content:flex-start}
+.calmos{background:#175E99;color:#fff;padding:70px 0 90px}
+.calmos .in{display:grid;gap:44px}
+.regles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:34px 48px;margin:0;padding:0;list-style:none}
+.regles li{display:grid;gap:6px;align-content:start}
+.suivi{background:linear-gradient(#175E99,#12477A);color:#fff;padding:60px 0 100px}
+.suivi .in{display:grid;gap:40px;align-items:center}
+.suivi .txt{display:grid;gap:14px;max-width:56ch}
+.win{background:#EAF6FE;color:#0E2F5A;border-radius:26px;padding:24px;display:grid;gap:18px}
+.card{background:#fff;border:2px solid #A9D6F2;border-radius:22px;padding:22px}
+.ring{display:flex;flex-wrap:wrap;align-items:center;gap:20px}.ring svg{width:130px;flex:none}.ring b{font-size:20px;display:block}
+.bars{display:flex;gap:10px;align-items:flex-end;height:170px;margin-top:14px}
+.bars div{flex:1;display:grid;justify-items:center;gap:4px;font-size:14px;align-content:end}
+.bars i{width:100%;max-width:42px;border-radius:9px 9px 3px 3px;background:#1B6FB3}.bars b{font-size:15px}
+small{font-size:14px}
+.faq{background:linear-gradient(#12477A,#0E2F5A);color:#fff;padding:60px 0 80px}
+.faq .in{display:grid;gap:28px}
+details{border-bottom:2px solid #ffffff40}summary{cursor:pointer;font:700 21px/1.3 "Baloo 2",sans-serif;padding:18px 0}
+details p{padding:0 0 22px;max-width:66ch}
+.demo :focus-visible,.calmos :focus-visible,.suivi :focus-visible,.faq :focus-visible,.fond :focus-visible{outline-color:#fff;box-shadow:0 0 0 6px #0E2F5A}
+.fond{background:#0E2F5A;color:#fff;height:760px;overflow:hidden}
+.fond .in{z-index:4;text-align:center;display:grid;justify-items:center;gap:16px;padding-top:50px}
+.dodo{position:absolute;left:50%;bottom:96px;z-index:3;width:min(330px,66vw)}.dodo>div{transform:translateX(-50%);position:relative}
+.dodo .z{position:absolute;right:-6%;top:2%;width:28%}
+.sol{position:absolute;left:0;width:100%;bottom:0}.sol svg{display:block;width:100%;height:100%}
+.s1{height:300px;z-index:1}.s2{height:190px;z-index:2}.s3{height:110px;z-index:4;bottom:-10px}
+.mer{position:absolute;z-index:5}
+footer{background:#081E3C;color:#fff;padding:28px 0}footer .in{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}footer nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto}footer a{padding:10px 0}
+@keyframes flot{50%{transform:translate(-50%,-14px) rotate(2deg)}}
+@keyframes houle{to{transform:translateX(-25%)}}
+@keyframes pouf{from{transform:translateX(-50%) scale(.3);opacity:0}}
+@keyframes saute{40%{transform:translateY(-46px)}}
+.star>div,.dodo>div{animation:flot 6s ease-in-out infinite}
+.w1 svg{animation:houle 26s linear infinite}.w2 svg{animation:houle 18s linear infinite}.w3 svg{animation:houle 12s linear infinite}
+.fx.on{animation:pouf .5s ease-out}.saute{animation:saute .7s ease-in-out}
+.calm *{animation:none!important;transition:none!important}.calm{scroll-behavior:auto}
+@media(max-width:820px){header nav{display:none}}
+@media(max-width:700px){.demo .b,.calmos .b,.suivi .b{display:none}.doc{width:74%;height:200px;top:60px}.step{grid-template-columns:1fr}.step img{width:200px}.pet{width:200px;height:200px}.say{bottom:222px}.say::after{right:84px}}
+@media(max-width:1060px){#calme{width:44px;padding:0}#calme span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:480px){header .in{gap:10px}.hero{height:800px}}
+@media(min-width:960px){
+.duo{grid-template-columns:1fr 1fr;gap:60px}
+.stage{display:block;position:sticky;top:64px;height:calc(100vh - 64px)}
+.stage img{position:absolute;left:50%;top:50%;width:min(500px,92%);transform:translate(-50%,-50%) scale(.94);opacity:0;transition:opacity .35s,transform .45s}
+.stage img.on{opacity:1;transform:translate(-50%,-50%)}
+.stage img.ef{width:min(560px,100%);top:62%}
+.stage img.pt{width:62px;left:80%;top:24%}
+.stage img.co{width:90px;left:16%;top:26%}
+.steps{gap:0;margin:0}.step{grid-template-columns:1fr;min-height:78vh}.step img{display:none}
+.bub::before{content:"";position:absolute;left:-13px;top:50%;width:28px;height:28px;margin-top:-14px;background:#fff;transform:rotate(45deg);border-radius:4px}
+.suivi .in{grid-template-columns:5fr 6fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+'''
+NUAGE='<svg viewBox="0 0 200 90"><path fill="#fff" d="M30 86a28 28 0 0 1 4-55 40 40 0 0 1 74-10 32 32 0 0 1 52 20 23 23 0 0 1 8 45z"/></svg>'
+
+T={
+"skip":("Skip to content","Aller au contenu"),"haut":("Splash, back to top","Splash, haut de page"),"nav":("Main navigation","Navigation principale"),"pied":("Footer","Pied de page"),
+"n1":("The reminder","Le rappel"),"n2":("Try it","Essayer"),"n3":("Quiet mode","Discrétion"),"n4":("Your week","Suivi"),"n5":("Questions","Questions"),
+"lang":("Language","Langue"),"pause":("Pause animations","Arrêter les animations"),"play":("Play animations","Relancer les animations"),
+"h1":("Splash reminds you to drink water","Splash vous rappelle de boire de l’eau"),
+"lede":("A little unicorn whale settles on your Mac’s desktop. It waves when it is time for a glass, then goes back to floating in its corner.","Une petite baleine-licorne s’installe sur le bureau de votre Mac. Elle vous fait signe quand c’est l’heure d’un verre, puis retourne flotter dans son coin."),
+"c1":("Try a reminder","Essayer un rappel"),"c2":("Meet Splash","Découvrir Splash"),
+"note":("In the works, for macOS 14 or later","En préparation, pour macOS 14 et versions suivantes"),
+"alt1":("Splash, a white unicorn whale with a golden horn and a rainbow belly, smiles at the surface of the water","Splash, une baleine-licorne blanche à la corne dorée et au ventre arc-en-ciel, sourit au ras de l’eau"),
+"sh":("A reminder in four beats","Un rappel en quatre temps"),"sp":("Here is what happens between two tasks.","Voici ce qui se passe entre deux dossiers."),
+"s0h":("The day flies by","La journée file"),"s0p":("You are deep in your work and your glass is still in the kitchen. On your desktop, Splash is getting a little thirsty.","Vous êtes sur votre dossier, le verre est resté dans la cuisine. Au bureau, Splash commence à avoir un peu soif."),
+"s1h":("Splash gives you a wave","Splash vous fait signe"),"s1p":("Every 90 minutes, a bubble opens above its head: “Time for a glass of water”. Your cursor stays where it is and nothing blocks your work.","Toutes les 90 minutes, une bulle s’ouvre au-dessus d’elle : « C’est l’heure d’un verre d’eau ». Votre curseur reste où il est et rien ne bloque votre travail."),
+"s2h":("You drink together","Vous buvez ensemble"),"s2p":("One click on “Add a glass” is all it takes. The keyboard shortcut works too, without leaving your app.","Un clic sur « Ajouter un verre » suffit. Le raccourci clavier fonctionne aussi, sans quitter votre application."),
+"s3h":("The splash gets bigger","Le splash grandit"),"s3p":("The first glass makes a small spray. The last one makes the big dive, stars included.","Au premier verre, c’est une petite gerbe d’eau. Au dernier, le grand plongeon, avec des étoiles."),
+"dh":("Try a reminder","Essayer un rappel"),"dp":("You have already had 2 glasses this morning. Answer Splash as you would on your Mac.","Vous avez déjà bu 2 verres ce matin. Répondez à Splash comme sur votre Mac."),
+"ex":("Demo inside the page: times and glasses are examples.","Démonstration dans la page : les heures et les verres sont des exemples."),
+"rh":("Splash also knows when to keep quiet","Elle sait aussi se faire oublier"),
+"r0h":("On a call, it waits","En visio, elle attend"),"r0p":("The reminder holds until your call is over.","Le rappel patiente jusqu’à la fin de votre appel."),
+"r1h":("In full screen, it steps aside","En plein écran, elle se retire"),"r1p":("Your presentations and films stay undisturbed.","Vos présentations et vos films restent tranquilles."),
+"r2h":("One follow-up, no more","Une seule relance"),"r2p":("Without an answer, Splash comes back once, then rests.","Sans réponse, Splash revient une fois, puis se repose."),
+"r3h":("Away from your Mac? It can wait","Quand vous êtes loin du Mac, elle patiente"),"r3p":("Reminders do not pile up while you are gone.","Les rappels ne s’accumulent pas pendant votre absence."),
+"r4h":("Everything works from the keyboard","Tout se fait aussi au clavier"),"r4p":("Every action is in the menu bar, with descriptions for VoiceOver.","Chaque action est dans la barre des menus, avec des textes pour VoiceOver."),
+"r5h":("Animations can stop","Les animations s’arrêtent"),"r5p":("One setting reduces them or turns them off, like the button at the top of this page.","Un réglage les réduit ou les coupe, comme le bouton en haut de cette page."),
+"uh":("Your water, day after day","Votre eau, jour après jour"),"u1":("The Splash window shows today’s glasses, the time of the next reminder and your average for the week.","La fenêtre de Splash montre vos verres du jour, l’heure du prochain rappel et la moyenne de votre semaine."),
+"u2":("A day off or a day without a glass does not change that average. Only your active days count.","Un congé ou une journée sans verre ne change rien à cette moyenne. Seuls vos jours actifs comptent."),
+"u3":("In the works: breaks offered along with your glass of water, to step away from the screen for a few minutes.","En préparation : des pauses proposées avec le verre d’eau, pour quitter l’écran quelques minutes."),
+"u4":("In the works: 12 badges to collect, and surprises to dress up Splash. Once you earn a badge, it’s yours to keep.","En préparation : 12 badges à collectionner, et des surprises pour habiller Splash. Un badge obtenu reste à vous."),
+"a4":("4 glasses out of 6","4 verres bus sur 6"),"wh":("Today","Aujourd’hui"),"w1":("4 glasses out of 6","4 verres sur 6"),"w2":("Next reminder around 3:15 PM","Prochain rappel vers 15 h 15"),
+"wm":("5.5 glasses on average per active day","5,5 verres en moyenne par jour actif"),"wb":("Thursday 5 glasses, Friday 6, Monday 5, Tuesday 6","Jeudi 5 verres, vendredi 6, lundi 5, mardi 6"),
+"j0":("Thu","jeu."),"j1":("Fri","ven."),"j2":("Mon","lun."),"j3":("Tue","mar."),"wx":("Example figures","Chiffres d’exemple"),
+"qh":("Your questions","Vos questions"),
+"q0":("When can I install Splash?","Quand pourrai-je installer Splash ?"),"q0r":("The app is in the works, and a first prototype already runs on Mac. There is no release date yet.","L’application est en préparation, avec un premier prototype qui tourne déjà sur Mac. La date de sortie n’est pas encore fixée."),
+"q1":("Do I really have to drink 6 glasses?","Faut-il vraiment boire 6 verres ?"),"q1r":("The starting goal is 6 glasses of 25 cl (about 8 fl oz). You can change it or do without one. If your doctor has told you to limit how much you drink, follow their advice.","L’objectif de départ est de 6 verres de 25 cl. Vous pouvez le modifier ou vous en passer. Si votre médecin vous a conseillé de limiter les boissons, suivez son avis."),
+"q2":("Do tea and coffee count?","Le thé et le café comptent-ils ?"),"q2r":("Yes, every drink helps you stay hydrated. You add a glass whenever you like.","Oui, toutes les boissons participent à l’hydratation. Vous ajoutez un verre quand vous le souhaitez."),
+"q3":("Where does my data go?","Où vont mes données ?"),"q3r":("It stays on your Mac. There is no account to create.","Elles restent sur votre Mac. Il n’y a pas de compte à créer."),
+"q4":("What if I forget a day?","Que se passe-t-il si j’oublie une journée ?"),"q4r":("Nothing at all. Splash shows your average and does not count days in a row.","Rien du tout. Splash affiche votre moyenne et ne compte pas les jours d’affilée."),
+"q5":("Can I hide Splash?","Puis-je masquer Splash ?"),"q5r":("Yes, from the drop in the menu bar. You can then get your reminders as notifications.","Oui, depuis la goutte de la barre des menus. Vous pouvez alors recevoir vos rappels en notification."),
+"fh":("6 PM, Splash falls asleep","18 h, Splash s’endort"),"fp":("Its day ends with yours. See you tomorrow for the first glass!","Sa journée finit avec la vôtre. À demain pour le premier verre !"),"fb":("Back to the surface","Remonter à la surface"),
+"alt2":("Splash sleeps at the bottom of the sea, eyes closed","Splash dort au fond de l’eau, les yeux fermés"),"foot":("Splash, your hydration companion on Mac","Splash, votre compagnon d’hydratation sur Mac"),
+"titre":("Splash for Mac","Splash pour Mac"),"desc":("Splash is a little unicorn whale that lives on your Mac’s desktop and reminds you to drink water.","Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac et vous rappelle de boire de l’eau."),
+"m0":("A little water break?","Une petite pause fraîcheur ?"),"m1":("How about a glass of water?","Et si vous buviez un verre d’eau ?"),"m2":("Time for a glass of water","C’est l’heure d’un verre d’eau"),
+"mt":("Got it, I will be back in 15 min","C’est noté, je reviens dans 15 min"),"mm":("Thanks, that feels good! {n} of 6 glasses","Merci, ça fait du bien ! {v} sur 6"),"mf":("Well done, all 6 glasses are in!","Bravo, vos 6 verres sont bus !"),
+"b1":("Add a glass","Ajouter un verre"),"b2":("Remind me in 15 min","Rappeler dans 15 min"),"b3":("Skip ahead 15 min","Avancer de 15 min"),"b4":("Start the day again","Recommencer la journée"),"b5":("Go to the next reminder","Passer au rappel suivant"),"b6":("Undo the last glass","Annuler le dernier verre")}
+import json,re
+def nbsp(t):
+    t=t.replace("macOS 14","macOS\u00a014");t=re.sub(r" ([!?:;»])","\u00a0\\1",t).replace("« ","«\u00a0")
+    return re.sub(r"(\d) (h|cl|verres?|minutes|min|PM)\b","\\1\u00a0\\2",t)
+T={k:(nbsp(a),nbsp(b)) for k,(a,b) in T.items()}
+def t(k): return f' data-t="{k}">{T[k][0]}'
+def lab(k): return f' data-t-label="{k}" aria-label="{T[k][0]}"'
+def alt(k): return f' data-t-alt="{k}" alt="{T[k][0]}"'
+P=["soif","alerte","boire","saut"];V=[5,6,5,6]
+H=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{T["titre"][0]}</title>
+<meta name="claude:search" content="Landing page for Splash, a Mac app in the works: a little unicorn whale that reminds you to drink water. You scroll from the surface to the bottom of the sea with a parallax effect, and try a reminder in a demo. In English and French, with a language button. Site vitrine, page de présentation.">
+<meta name="description" content="{T["desc"][0]}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@500;700;800&display=swap">
+<style>{CSS}</style>
+</head>
+<body>
+<a class="skip" href="#contenu"{t("skip")}</a>
+<header><div class="in"><a class="logo" href="#haut"{lab("haut")}><img src="logo.webp" width="160" height="160" alt=""><span>Splash</span></a>
+<nav{lab("nav")}><a href="#rappel"{t("n1")}</a><a href="#essai"{t("n2")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a></nav>
+<div class="langs" id="langs"><button type="button" class="pill" id="lang-button" aria-expanded="false" aria-controls="lang-list"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5 5 5 11 0 16M10 2c-5 5-5 11 0 16"/></svg><span id="lang-code">EN</span><span class="sr">, <span{t("lang")}</span> <span id="lang-name">English</span></span><svg class="chevron" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg></button>
+<ul id="lang-list" hidden><li><button type="button" lang="en" data-code="EN">English</button></li><li><button type="button" lang="fr" data-code="FR">Français</button></li></ul></div>
+<button id="calme" class="sec" type="button"><svg class="ipause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2 1h3.500v12H2zM8.500 1H12v12H8.500z"/></svg><svg class="iplay" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path fill="currentColor" d="M2.500 1 13 7 2.500 13z"/></svg><span id="calme-mot">{T["pause"][0]}</span></button></div></header>
+<main id="contenu">
+<section class="hero" id="haut">
+<div class="cl" data-p=".5" style="left:4%;top:12%;width:210px" aria-hidden="true">{NUAGE}</div>
+<div class="cl" data-p=".3" style="right:5%;top:20%;width:270px" aria-hidden="true">{NUAGE}</div>
+<div class="cl" data-p=".62" style="right:26%;top:3%;width:110px" aria-hidden="true">{NUAGE}</div>
+<div class="cl" data-p=".4" style="left:17%;top:47%;width:130px" aria-hidden="true">{NUAGE}</div>
+<div class="in"><h1{t("h1")}</h1><p{t("lede")}</p>
+<div class="acts"><a class="btn pri" href="#essai"{t("c1")}</a><a class="btn sec" href="#rappel"{t("c2")}</a></div><p class="note"{t("note")}</p></div>
+{wave("#A5DDF8",46,240,"w1",".34")}
+{wave("#7FCDF4",40,180,"w2",".2")}
+<div class="star" data-p=".3"><div><img src="img/face.webp" width="760" height="760"{alt("alt1")}></div></div>
+{wave("#5DBFF0",34,130,"w3","0")}
+</section>
+<section class="story" id="rappel">{bulles(18,["-.12","-.25",".15"],False)}
+<div class="in"><div class="tete"><h2{t("sh")}</h2><p{t("sp")}</p></div>
+<div class="duo"><div class="stage" aria-hidden="true"><img class="ef" data-s="3" src="img/splash_xl.webp" alt="">{"".join(f'<img data-s="{i}" src="img/{p}.webp" alt="">' for i,p in enumerate(P))}<img class="pt" data-s="1" src="img/exclamation.webp" alt=""><img class="co" data-s="3" src="img/coeur_l.webp" alt=""></div>
+<div class="steps">{"".join(f'<div class="step" data-i="{i}"><img src="img/{p}.webp" alt="" loading="lazy" width="760" height="760"><div class="bub"><h3{t(f"s{i}h")}</h3><p{t(f"s{i}p")}</p></div></div>' for i,p in enumerate(P))}</div></div></div></section>
+<section class="demo" id="essai">{bulles(8,["-.15",".12"])}
+<div class="in"><div class="txt"><h2{t("dh")}</h2><p{t("dp")}</p></div>
+<div class="mac"><div class="bar"><span><svg viewBox="0 0 16 20" aria-hidden="true"><path d="M8 0C5 5 1 9 1 13a7 7 0 0 0 14 0C15 9 11 5 8 0z" fill="#1B6FB3"/></svg><span id="compte">2/6</span></span><span aria-hidden="true" id="heure">11:40</span></div>
+<div class="doc" aria-hidden="true"><i style="width:60%"></i><i></i><i style="width:92%"></i><i style="width:97%"></i><i style="width:48%"></i><i style="width:88%"></i><i style="width:70%"></i></div>
+<div class="say"><p id="mot" role="status">{T["m2"][0]}</p><div id="rep"></div></div>
+<div class="pet"><img class="fx" id="fx" src="img/splash_xs.webp" alt="" hidden><img id="pose" src="img/alerte.webp" alt=""><img class="ic" id="ic" src="img/exclamation.webp" alt="" style="width:24px"></div></div>
+<p><small{t("ex")}</small></p></div></section>
+<section class="calmos" id="discretion">{bulles(9,["-.2",".18"])}
+<div class="in"><h2{t("rh")}</h2><ul class="regles">{"".join(f'<li><h3{t(f"r{i}h")}</h3><p{t(f"r{i}p")}</p></li>' for i in range(6))}</ul></div></section>
+<section class="suivi" id="suivi">{bulles(9,["-.22",".14"])}
+<div class="in"><div class="txt"><h2{t("uh")}</h2><p{t("u1")}</p><p{t("u2")}</p><p{t("u3")}</p><p{t("u4")}</p></div>
+<div class="win"><div class="card ring"><svg viewBox="0 0 130 130" role="img"{lab("a4")}><circle cx="65" cy="65" r="54" fill="none" stroke="#DCEBF7" stroke-width="15"/><circle cx="65" cy="65" r="54" fill="none" stroke="#1B6FB3" stroke-width="15" stroke-linecap="round" stroke-dasharray="226 340" transform="rotate(-90 65 65)"/><text x="65" y="80" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="44" fill="#0E2F5A">4</text></svg><div><h3{t("wh")}</h3><b{t("w1")}</b><span{t("w2")}</span></div></div>
+<div class="card"><h3{t("wm")}</h3><div class="bars" role="img"{lab("wb")}>{"".join(f'<div><b>{v}</b><i style="height:{v*18}px"></i><span{t(f"j{i}")}</span></div>' for i,v in enumerate(V))}</div></div><small{t("wx")}</small></div></div></section>
+<section class="faq" id="questions"><div class="in"><h2{t("qh")}</h2><div>{"".join(f'<details{" open" if i==0 else ""}><summary{t(f"q{i}")}</summary><p{t(f"q{i}r")}</p></details>' for i in range(6))}</div></div></section>
+<section class="fond">{bulles(14,["-.1",".08"],False,42)}
+<div class="in"><h2{t("fh")}</h2><p{t("fp")}</p><a class="btn sec" href="#haut"{t("fb")}</a></div>
+<div class="sol s1" data-p="-.12" aria-hidden="true"><svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path fill="#174A80" d="M0 170Q200 40 420 130T860 110T1440 60V300H0Z"/></svg></div>
+<div class="sol s2" data-p="-.06" aria-hidden="true"><svg viewBox="0 0 1440 190" preserveAspectRatio="none"><path fill="#1F619C" d="M0 70Q300 0 640 80T1440 50V190H0Z"/></svg></div>
+<div class="dodo" data-p="-.04"><div><img src="img/neutre.webp" width="760" height="760" loading="lazy"{alt("alt2")}><img class="z" src="img/zzz.webp" alt=""></div></div>
+<div class="sol s3" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#8CC8EE" d="M0 50Q360 0 760 46T1440 30V110H0Z"/></svg></div>
+<img class="mer" src="img/etoile_l.webp" alt="" style="left:11%;bottom:34px;width:96px;rotate:-14deg"><img class="mer" src="img/etoile_s.webp" alt="" style="right:13%;bottom:42px;width:62px;rotate:18deg"></section>
+</main>
+<footer><div class="in"><span{t("foot")}</span><nav{lab("pied")}><a href="#essai"{t("c1")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a></nav></div></footer>
+'''
+JS='''<script>{
+const TEXTS=__T__;let langue='en';const mots=k=>TEXTS[langue][k];
+const $=i=>document.getElementById(i),R=document.documentElement,mq=matchMedia('(prefers-reduced-motion: reduce)');
+let calm=mq.matches;try{const s=localStorage.getItem('splash-calme');if(s)calm=s==='1'}catch(e){}
+const couches=[...document.querySelectorAll('[data-p]')].map(e=>({e,p:+e.dataset.p,s:e.closest('section')}));
+let prevu=false;
+const place=()=>{prevu=false;const h=innerHeight,m=new Map();
+for(const c of couches){let r=m.get(c.s);if(!r)m.set(c.s,r=c.s.getBoundingClientRect());c.v=r.bottom>-200&&r.top<h+200;c.y=c.s.className==='hero'?Math.max(0,-r.top+64)*c.p:c.s.className==='fond'?-Math.max(0,r.bottom-h)*c.p:(h/2-(r.top+r.height/2))*c.p}
+for(const c of couches)if(c.v||calm)c.e.style.transform=calm?'':`translate3d(0,${c.y.toFixed(1)}px,0)`};
+const demande=()=>{if(!prevu&&!calm){prevu=true;requestAnimationFrame(place)}};
+const regle=()=>{R.classList.toggle('calm',calm);$('calme-mot').textContent=mots(calm?'play':'pause');place()};
+$('calme').addEventListener('click',()=>{calm=!calm;try{localStorage.setItem('splash-calme',calm?'1':'0')}catch(e){}regle()});
+addEventListener('scroll',demande,{passive:true});addEventListener('resize',demande);
+const scene=[...document.querySelectorAll('.stage img')],montre=i=>scene.forEach(e=>e.classList.toggle('on',e.dataset.s===i));montre('0');
+const vue=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting&&montre(x.target.dataset.i)),{rootMargin:'-45% 0px -45% 0px'});
+document.querySelectorAll('.step').forEach(e=>vue.observe(e));
+let n=2,attente=0;const taille=['xs','s','m','m','l','xl'],larg=[150,190,230,250,300,380],heures=[[9,30],[10,10],[11,40],[13,10],[14,40],[16,10],[17,40]];let etat=()=>{};
+const pose=(p,ic)=>{$('pose').src=`img/${p}.webp`;$('ic').hidden=!ic;if(ic){$('ic').src=`img/${ic}.webp`;$('ic').style.width=ic==='exclamation'?'24px':'64px'}};
+const dit=t=>{$('mot').textContent=t};
+const boutons=(l,foc)=>{const z=$('rep');z.replaceChildren(...l.map(([t,c,f])=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.addEventListener('click',f);return b}));if(foc)z.firstChild.focus({preventScroll:true})};
+const maj=()=>{$('compte').textContent=n+'/6';$('heure').textContent=new Date(2026,0,1,...heures[n]).toLocaleTimeString(langue==='fr'?'fr-FR':'en-US',{hour:'numeric',minute:'2-digit'})};
+const rappel=foc=>{etat=()=>rappel(false);$('fx').hidden=true;maj();pose('alerte','exclamation');dit(mots('m'+(n%3)));boutons([[mots('b1'),'pri',ajoute],[mots('b2'),'sec',tard]],foc)};
+const tard=(e,foc=true)=>{etat=()=>tard(null,false);pose('neutre','reveil');dit(mots('mt'));boutons([[mots('b3'),'sec',()=>rappel(true)]],foc)};
+const annule=()=>{clearTimeout(attente);n--;rappel(true)};
+const fete=()=>{const f=$('fx'),fin=n===6;f.src=`img/splash_${taille[n-1]}.webp`;f.style.width=larg[n-1]+'px';f.hidden=false;f.classList.remove('on');void f.offsetWidth;f.classList.add('on');
+pose('saut',fin?'etoile_l':'coeur_l');$('pose').classList.remove('saute');void $('pose').offsetWidth;$('pose').classList.add('saute')};
+const ajoute=()=>{n++;maj();$('fx').hidden=true;pose('boire');reponse(true);clearTimeout(attente);attente=setTimeout(fete,calm?0:900)};
+const reponse=foc=>{etat=()=>{maj();reponse(false)};const fin=n===6;
+dit(fin?mots('mf'):mots('mm').replace('{n}',n).replace('{v}',n+(n>1?'\\u00a0verres':'\\u00a0verre')));
+boutons([fin?[mots('b4'),'pri',()=>{clearTimeout(attente);n=0;rappel(true)}]:[mots('b5'),'pri',()=>{clearTimeout(attente);rappel(true)}],[mots('b6'),'sec',annule]],foc)};
+const all=q=>[...document.querySelectorAll(q)],garde=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const parle=l=>{langue=l;R.lang=l;document.title=mots('titre');document.querySelector('meta[name=description]').content=mots('desc');
+all('[data-t]').forEach(e=>e.textContent=mots(e.dataset.t));all('[data-t-label]').forEach(e=>e.setAttribute('aria-label',mots(e.dataset.tLabel)));all('[data-t-alt]').forEach(e=>e.alt=mots(e.dataset.tAlt));
+all('#lang-list button').forEach(b=>{if(b.lang===l){b.setAttribute('aria-current','true');$('lang-code').textContent=b.dataset.code;$('lang-name').textContent=b.textContent;$('lang-name').lang=l}else b.removeAttribute('aria-current')});regle();etat()};
+const menu=$('langs'),bl=$('lang-button'),liste=$('lang-list'),choix=all('#lang-list button'),ouvre=o=>{bl.setAttribute('aria-expanded',o);liste.hidden=!o};
+bl.addEventListener('click',()=>ouvre(liste.hidden));
+choix.forEach(b=>b.addEventListener('click',()=>{garde('splash-langue',b.lang);parle(b.lang);ouvre(false);bl.focus()}));
+menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&!liste.hidden){ouvre(false);bl.focus()}
+if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();if(liste.hidden)ouvre(true);const i=choix.indexOf(document.activeElement),d=e.key==='ArrowDown'?1:-1;choix[i<0?(d>0?0:choix.length-1):(i+d+choix.length)%choix.length].focus()});
+menu.addEventListener('focusout',e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))ouvre(false)});
+document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))ouvre(false)});
+etat=()=>rappel(false);const voulue=garde('splash-langue')||navigator.language.slice(0,2);parle(TEXTS[voulue]?voulue:'en');
+}</script>
+</body>
+</html>
+'''
+JS=JS.replace("__T__",json.dumps({"en":{k:v[0] for k,v in T.items()},"fr":{k:v[1] for k,v in T.items()}},ensure_ascii=False))
+open("/mnt/project-files/site/index.html","w").write(H+JS)
+print(len(H+JS), "—" in H+JS)
