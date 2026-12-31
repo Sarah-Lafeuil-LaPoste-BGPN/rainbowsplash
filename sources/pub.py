@@ -11,7 +11,10 @@ h=h.replace('<meta name="viewport"',f'''<link rel="canonical" href="https://rain
 <meta property="og:type" content="website"><meta property="og:url" content="https://rainbowsplash.app/"><meta property="og:title" content="Splash for Mac"><meta property="og:description" content="{d}"><meta property="og:image" content="https://rainbowsplash.app/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Splash, a unicorn whale with a rainbow belly, jumps out of the water"><meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport"''',1)
-open(O+"index.html","w").write(h)
+open(O+"index.html","w").write(h.replace("https://rainbowsplash.app/legal","/legal"))
+polices=re.search(r'<link rel="preload" href="/fonts.*?</style>',h,re.S)[0]
+m=re.sub(r'<link rel="preconnect".*?<link rel="stylesheet"[^>]*>',lambda _:polices,open(S+"legal.html").read(),flags=re.S)
+open(O+"legal.html","w").write(m.replace('<meta name="viewport"','<link rel="canonical" href="https://rainbowsplash.app/legal">\n<meta name="viewport"',1))
 if os.path.exists(O+"img"): shutil.rmtree(O+"img")
 used=set(re.findall(r"img/([\w]+\.webp)",h));os.makedirs(O+"img")
 dyn=[x for x in os.listdir(S+"img")]
