@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg"><img src="docs/images/chip-download-en.png" height="26" alt="Download for Mac"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.1.0.dmg"><img src="docs/images/chip-download-en.png" height="26" alt="Download for Mac"></a>
   <img src="docs/images/chip-mac-en.png" height="26" alt="macOS 14 or later">
   <img src="docs/images/chip-free-en.png" height="26" alt="Free">
   <img src="docs/images/chip-lang-en.png" height="26" alt="English and French">
@@ -21,7 +21,7 @@ Splash is a little unicorn whale that lives on your Mac’s desktop. Every 90 mi
 
 ## Install Splash
 
-1. [Download Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg) (DMG file, 10.6 MB, free).
+1. [Download Splash 1.1.0](https://rainbowsplash.app/telecharger/Splash-1.1.0.dmg) (DMG file, 10.7 MB, free).
 2. Open the file, then drag Splash into the Applications folder.
 3. Open Splash. It says hello from your desktop.
 
@@ -31,7 +31,7 @@ Splash needs macOS 14 or later, on an Intel or Apple silicon Mac. The app is sig
 <summary>Check the downloaded file (SHA-256)</summary>
 
 ```
-b9f2bdae83177889bc87f5fe79f4bf29fd9b31d8b09bece4d78c38b5facfe5ce
+44db038e1aa0516689b4438502dcc5f7a5a8196e465f2b3cfd626a76b9a87dbf
 ```
 
 </details>
@@ -68,8 +68,9 @@ Splash also suggests a 5-minute break after 60 minutes of screen time. If a glas
 - In full screen, Splash steps aside.
 - Without an answer, it comes back once, then rests.
 - Reminders do not pile up while you are away from your Mac.
+- On the days you choose, such as the weekend, Splash rests: no mascot, no reminders, no sounds. You can wake it from the menu bar until midnight.
 
-You choose the daily goal, the time between reminders, the size of Splash and when it is visible: all day, or only for reminders.
+You choose your days with Splash, the daily goal, the time between reminders, the size of Splash and when it is visible: all day, or only for reminders.
 
 ## 12 badges to collect
 

@@ -2,6 +2,15 @@
 
 Ce qui change dans Splash, de la version la plus récente à la plus ancienne. [Read in English](../CHANGELOG.md)
 
+## 1.1.0 (2 janvier 2027)
+
+[Télécharger Splash 1.1.0](https://rainbowsplash.app/telecharger/Splash-1.1.0.dmg)
+
+- Choisissez vos jours avec Splash dans les réglages. Les autres jours, Splash se repose : ni mascotte, ni rappel, ni pause, ni son.
+- Besoin de Splash un jour de repos ? Réveillez-la depuis la barre des menus, jusqu’à minuit.
+- Un jour de repos sans verre affiche une petite lune dans votre semaine et ne compte pas dans votre moyenne.
+- Tous les jours restent choisis tant que vous n’y touchez pas, et vos verres, vos badges et vos réglages sont conservés.
+
 ## 1.0.1 (31 décembre 2026)
 
 [Télécharger Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg)

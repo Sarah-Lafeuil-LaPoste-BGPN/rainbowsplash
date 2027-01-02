@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg"><img src="images/chip-download-fr.png" height="26" alt="Télécharger pour Mac"></a>
+  <a href="https://rainbowsplash.app/telecharger/Splash-1.1.0.dmg"><img src="images/chip-download-fr.png" height="26" alt="Télécharger pour Mac"></a>
   <img src="images/chip-mac-fr.png" height="26" alt="macOS 14 et versions suivantes">
   <img src="images/chip-free-fr.png" height="26" alt="Gratuit">
   <img src="images/chip-lang-fr.png" height="26" alt="Anglais et français">
@@ -21,7 +21,7 @@ Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac. Toutes
 
 ## Installer Splash
 
-1. [Téléchargez Splash 1.0.1](https://rainbowsplash.app/telecharger/Splash-1.0.1.dmg) (fichier DMG, 10,6 Mo, gratuit).
+1. [Téléchargez Splash 1.1.0](https://rainbowsplash.app/telecharger/Splash-1.1.0.dmg) (fichier DMG, 10,7 Mo, gratuit).
 2. Ouvrez le fichier, puis faites glisser Splash dans le dossier Applications.
 3. Ouvrez Splash, qui vous salue depuis votre bureau.
 
@@ -31,7 +31,7 @@ Splash demande macOS 14 ou une version suivante, sur un Mac Intel ou Apple. L’
 <summary>Vérifier le fichier téléchargé (SHA-256)</summary>
 
 ```
-b9f2bdae83177889bc87f5fe79f4bf29fd9b31d8b09bece4d78c38b5facfe5ce
+44db038e1aa0516689b4438502dcc5f7a5a8196e465f2b3cfd626a76b9a87dbf
 ```
 
 </details>
@@ -68,8 +68,9 @@ Splash vous propose aussi une pause de 5 minutes après 60 minutes d’écran. S
 - En plein écran, Splash s’efface.
 - Sans réponse, Splash revient une fois, puis se repose.
 - Les rappels ne s’accumulent pas quand vous êtes loin de votre Mac.
+- Les jours de votre choix, comme le week-end, Splash se repose : ni mascotte, ni rappel, ni son. Vous pouvez la réveiller depuis la barre des menus, jusqu’à minuit.
 
-Vous choisissez l’objectif du jour, le délai entre deux rappels, la taille de Splash et sa présence à l’écran, toute la journée ou seulement au moment du rappel.
+Vous choisissez vos jours avec Splash, l’objectif du jour, le délai entre deux rappels, la taille de Splash et sa présence à l’écran, toute la journée ou seulement au moment du rappel.
 
 ## 12 badges à collectionner
 
