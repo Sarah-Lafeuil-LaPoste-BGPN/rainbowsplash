@@ -16,10 +16,11 @@ h=h.replace('<meta name="viewport"',f'''<link rel="canonical" href="https://rain
 import hashlib
 # version dans l'adresse : une image modifiée est rechargée tout de suite
 h=re.sub(r'src="img/((?:nuage_|o_)\w+\.webp)"',lambda m:f'src="img/{m[1]}?v={hashlib.md5(open(S+"img/"+m[1],"rb").read()).hexdigest()[:8]}"',h)
-open(O+"index.html","w").write(h.replace("https://rainbowsplash.app/legal","/legal"))
+open(O+"index.html","w").write(h.replace("https://rainbowsplash.app/legal","/legal").replace("https://rainbowsplash.app/changelog","/changelog"))
 polices=re.search(r'<link rel="preload" href="/fonts.*?</style>',h,re.S)[0]
-m=re.sub(r'<link rel="preconnect".*?<link rel="stylesheet"[^>]*>',lambda _:polices,open(S+"legal.html").read(),flags=re.S)
-open(O+"legal.html","w").write(m.replace('<meta name="viewport"','<link rel="canonical" href="https://rainbowsplash.app/legal">\n<meta name="viewport"',1))
+for page in("legal","changelog"):
+  m=re.sub(r'<link rel="preconnect".*?<link rel="stylesheet"[^>]*>',lambda _:polices,open(S+page+".html").read(),flags=re.S)
+  open(O+page+".html","w").write(m.replace('<meta name="viewport"',f'<link rel="canonical" href="https://rainbowsplash.app/{page}">\n<meta name="viewport"',1))
 if os.path.exists(O+"img"): shutil.rmtree(O+"img")
 used=set(re.findall(r"img/([\w]+\.webp)",h));os.makedirs(O+"img")
 dyn=[x for x in os.listdir(S+"img")]

@@ -216,7 +216,7 @@ T={
 "q4":("What if I forget a day?","Que se passe-t-il si j’oublie une journée ?"),"q4r":("Nothing at all. Splash shows your average and does not count days in a row.","Rien du tout. Splash affiche votre moyenne et ne compte pas les jours d’affilée."),
 "q5":("Can I hide Splash?","Puis-je masquer Splash ?"),"q5r":("Yes, from the drop in the menu bar. You can then get your reminders as notifications.","Oui, depuis la goutte de la barre des menus. Vous pouvez alors recevoir vos rappels en notification."),
 "fh":("6 PM, Splash falls asleep","18 h, Splash s’endort"),"fp":("Its day ends with yours. See you tomorrow for the first glass!","Sa journée finit avec la vôtre. À demain pour le premier verre !"),"fb":("Back to the surface","Remonter à la surface"),"g1":("Star Splash on GitHub","Mettre une étoile sur GitHub"),
-"alt2":("Splash sleeps at the bottom of the sea, eyes closed","Splash dort au fond de l’eau, les yeux fermés"),"foot":("© 2026 Splash, your hydration companion on Mac","© 2026 Splash, votre compagnon d’hydratation sur Mac"),"legal":("Legal notice","Mentions légales"),
+"alt2":("Splash sleeps at the bottom of the sea, eyes closed","Splash dort au fond de l’eau, les yeux fermés"),"foot":("© 2026 Splash, your hydration companion on Mac","© 2026 Splash, votre compagnon d’hydratation sur Mac"),"nouv":("Changelog","Nouveautés"),"legal":("Legal notice","Mentions légales"),
 "titre":("Splash for Mac","Splash pour Mac"),"desc":("Splash is a little unicorn whale that lives on your Mac’s desktop and reminds you to drink water.","Splash est une petite baleine-licorne qui vit sur le bureau de votre Mac et vous rappelle de boire de l’eau."),
 "m0":("A little water break?","Une petite pause fraîcheur ?"),"m1":("How about a glass of water?","Et si vous buviez un verre d’eau ?"),"m2":("Time for a glass of water","C’est l’heure d’un verre d’eau"),
 "mt":("Got it, I will be back in 15 min","C’est noté, je reviens dans 15 min"),"mm":("Thanks, that feels good! {n} of 6 glasses","Merci, ça fait du bien ! {v} sur 6"),"mf":("Well done, all 6 glasses are in!","Bravo, vos 6 verres sont bus !"),
@@ -308,7 +308,7 @@ H=f'''<!DOCTYPE html>
 <div class="sol s3" aria-hidden="true"><svg viewBox="0 0 1440 110" preserveAspectRatio="none"><path fill="#EBD7A6" d="M0 50Q360 0 760 46T1440 30V110H0Z"/><path fill="none" stroke="#FFF3D2" stroke-width="5" d="M0 52Q360 2 760 48T1440 32"/><path fill="none" stroke="#D3BA82" stroke-width="3" stroke-linecap="round" d="M250 58Q400 38 560 56M330 78Q470 62 640 80M900 82Q1040 92 1190 76"/></svg></div>
 <img class="mer" src="img/etoile_l.webp" alt="" style="left:11%;bottom:34px;width:96px;rotate:-14deg"><img class="mer" src="img/etoile_s.webp" alt="" style="right:13%;bottom:42px;width:62px;rotate:18deg"></section>
 </main>
-<footer><div class="in"><span{t("foot")}</span><nav{lab("pied")}><a href="#essai"{t("c1")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a><a href="{DEPOT}">GitHub</a><a href="https://rainbowsplash.app/legal"{t("legal")}</a></nav></div></footer>
+<footer><div class="in"><span{t("foot")}</span><nav{lab("pied")}><a href="#essai"{t("c1")}</a><a href="#discretion"{t("n3")}</a><a href="#suivi"{t("n4")}</a><a href="#questions"{t("n5")}</a><a href="{DEPOT}">GitHub</a><a href="https://rainbowsplash.app/changelog"{t("nouv")}</a><a href="https://rainbowsplash.app/legal"{t("legal")}</a></nav></div></footer>
 <div id="bulle" aria-hidden="true"><i><img src="img/face.webp" width="760" height="760" alt=""></i></div>
 '''
 JS='''<script>{
